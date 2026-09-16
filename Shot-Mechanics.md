@@ -8,65 +8,147 @@ Reference information for **Hunter ranged weapon mechanics in WoW Classic**.
 
 Auto Shot is the Hunter's basic ranged attack.
 
-Its firing rate is based on:
+Its timing has two distinct parts:
 
-- Ranged weapon speed
-- Quiver / Ammo Pouch haste
-- Rapid Fire
-- Improved Aspect of the Hawk
-- Berserking
-- Other ranged attack speed effects
+- **Cast Time** — the brief period where you must be stationary for the shot to fire
+- **Cooldown** — the time between Auto Shots, during which you are free to move
 
-Auto Shot has an unhasted cast / firing time of:
+### Cast Time
+
+Auto Shot has an unhasted cast time of:
 
 `0.5 seconds`
 
-This cast time is affected by ranged haste.
+You must be stationary during this cast for the shot to fire.
 
-Auto Shot does not require you to remain stationary for the entire weapon-speed interval.
+Ranged haste reduces this cast time.
 
-You only need to stop long enough for the firing period when the shot is ready.
+### Cooldown
 
-Between Auto Shots, you can:
+After Auto Shot fires, it enters a cooldown based on your ranged weapon speed and haste.
+
+During the cooldown you can:
 
 - Move
 - Reposition
 - Use instant abilities
 - Melee weave
 
-A basic movement pattern looks like:
+You only need to stop again when the cooldown ends and the next Auto Shot begins casting.
 
-`Auto Shot → Move → Stop → Auto Shot`
+Basic Auto Shot cycle:
+
+`Cast → Auto Shot fires → Cooldown → Cast → Auto Shot fires`
+
+Movement example:
+
+`Stop & Cast → Auto Shot → Move during Cooldown → Stop & Cast → Auto Shot`
+
+This separation between **cast time** and **cooldown** is the basis of Hunter movement and shot timing.
 
 ---
 
 ## ✂️ Auto Shot Clipping
 
-**Clipping** occurs when Auto Shot is ready to fire but another action prevents it from firing.
+**Clipping** occurs when Auto Shot is ready to cast but another action prevents or delays it.
 
 Common causes include:
 
-- Moving while Auto Shot is trying to fire
+- Moving while Auto Shot is ready
+- Performing another action during the Auto Shot cast window
 - Being inside minimum ranged distance
-- Performing another action during the firing window
+- Triggering the Auto Shot retry timer at a bad time
 
-Clipping delays the Auto Shot and reduces overall damage.
+Clipping delays the next Auto Shot and reduces overall damage.
 
 A ranged swing timer is very useful for tracking this.
 
 ---
 
+## 🔁 Auto Shot Retry Time
+
+Auto Shot has a hidden **0.5-second retry timer**.
+
+The retry timer occurs whenever the game attempts to cast Auto Shot but the cast cannot begin.
+
+Common examples include:
+
+- Moving while Auto Shot is ready to cast
+- Recasting Auto Shot while another spell is being cast
+- Casting another ability immediately before Auto Shot attempts to cast
+- Recasting Auto Shot at any point during its cooldown
+
+When this happens, Auto Shot does not continuously check every frame for the next opportunity to cast.
+
+Instead, it waits:
+
+`0.5 seconds`
+
+and then tries again.
+
+If the next attempt also fails, another 0.5-second retry begins.
+
+### Example
+
+`Auto Shot attempts to cast → Cannot cast → 0.5 sec retry → Attempts again`
+
+This continues until Auto Shot is able to cast successfully.
+
+### Resetting the Retry Timer
+
+The retry timer can be reset by manually recasting Auto Shot when you are actually able to cast it.
+
+If Auto Shot is ready and you manually recast it while:
+
+- Stationary
+- Not casting another spell
+- In valid ranged distance
+- Otherwise able to fire
+
+the Auto Shot cast can begin immediately instead of waiting for the next retry attempt.
+
+### Practical Effect
+
+A failed Auto Shot attempt can delay the next cast by up to roughly:
+
+`0.5 seconds`
+
+The retry mechanic is especially important when:
+
+- Moving
+- Stutter stepping
+- Melee weaving
+- Recasting Auto Shot manually
+- Casting abilities close to the Auto Shot cast window
+
+The ideal pattern is to make sure Auto Shot is able to begin casting when its cooldown finishes.
+
+If it misses that opportunity, you can either:
+
+- Wait for the next 0.5-second retry
+- Manually recast Auto Shot once you are able to cast it
+
+---
+
 ## 🚶 Movement
 
-Hunters cannot fire Auto Shot while moving.
+Hunters must be stationary during Auto Shot's **cast time**, but are free to move during its **cooldown**.
 
-However, movement during the downtime between Auto Shots does not prevent the next shot as long as you stop before the firing window.
+Auto Shot has a base unhasted cast time of:
+
+`0.5 seconds`
+
+Once the shot fires, you can move freely during the cooldown.
+
+If Auto Shot attempts to cast while you are moving, the cast fails and the **0.5-second retry timer** begins.
 
 Example:
 
-`Auto Shot → Move → Stop → Auto Shot`
+`Stop → Cast → Auto Shot → Move during Cooldown → Stop before next Cast → Auto Shot`
 
-This is the basis of Hunter movement, kiting, and ranged positioning.
+Moving during the cast prevents the shot from firing.
+
+Moving during the cooldown is safe as long as Auto Shot is able to begin casting when the cooldown finishes.
 
 ---
 
@@ -116,8 +198,8 @@ Ranged attack speed effects stack **multiplicatively**.
 
 Haste affects Auto Shot's:
 
-- Time between shots
-- 0.5-second firing time
+- Cast time
+- Cooldown
 
 Sources include:
 
@@ -149,10 +231,9 @@ rather than simply adding them together as 55%.
 
 More haste results in:
 
-- Faster Auto Shots
-- Shorter firing windows
-- Smaller gaps between Auto Shots
-- Less room for movement
+- Faster Auto Shot casts
+- Shorter Auto Shot cooldowns
+- Smaller movement windows
 - Less room for melee weaving
 - Greater clipping risk
 
@@ -164,10 +245,14 @@ Rapid Fire significantly increases ranged attack speed.
 
 This reduces both:
 
-- Time between Auto Shots
-- Auto Shot firing time
+- Auto Shot cast time
+- Auto Shot cooldown
 
-During Rapid Fire, Auto Shots occur much more frequently, leaving less room for movement and melee weaving.
+During Rapid Fire, Auto Shots occur much more frequently, leaving less room for:
+
+- Movement
+- Repositioning
+- Melee weaving
 
 ---
 
@@ -192,9 +277,9 @@ The haste stacks multiplicatively with other ranged attack speed effects such as
 
 ## 🕒 Weapon Speed
 
-Weapon speed affects both damage and Auto Shot timing.
+Weapon speed affects both Auto Shot damage and timing.
 
-Slower ranged weapons provide larger gaps between Auto Shots.
+Slower ranged weapons provide longer Auto Shot cooldowns.
 
 This gives more room for:
 
@@ -202,7 +287,7 @@ This gives more room for:
 - Repositioning
 - Melee weaving
 
-Faster weapons provide more frequent Auto Shots but leave smaller windows between them.
+Faster weapons provide more frequent Auto Shots but leave smaller windows between casts.
 
 Weapon speed therefore affects:
 
@@ -220,13 +305,16 @@ See [[Attack Formulas]] for ranged damage formulas.
 
 | Mechanic | Behavior |
 |---|---|
-| **Auto Shot** | 0.5 sec unhasted firing time |
-| **Movement** | Prevents Auto Shot from firing while moving |
-| **Clipping** | Delaying an Auto Shot with another action |
+| **Auto Shot Cast Time** | 0.5 sec unhasted; you must be stationary |
+| **Auto Shot Cooldown** | Based on weapon speed and haste; you can move freely |
+| **Movement** | Allowed during cooldown, not during cast |
+| **Clipping** | Delaying the next Auto Shot cast/fire |
+| **Retry Time** | Failed Auto Shot casts retry every 0.5 sec |
+| **Manual Recast** | Recasting Auto Shot while able to cast can reset the retry timer |
 | **Minimum Ranged Range** | 8 yd measured toward target center |
 | **Practical Dead Zone** | Approximately 5–11 yd vs normal-sized targets |
 | **Haste** | Stacks multiplicatively |
-| **Rapid Fire** | Speeds Auto Shot timing and firing time |
+| **Rapid Fire** | Speeds both Auto Shot cast time and cooldown |
 | **Improved Aspect of the Hawk** | Procs from Auto Shot only and stacks with other haste |
 | **Weapon Speed** | Determines Auto Shot spacing and available movement windows |
 
@@ -234,5 +322,6 @@ See [[Attack Formulas]] for ranged damage formulas.
 
 ## 🔍 To Verify / Expand
 
-- Exact Auto Shot firing-window behavior
+- Improved Aspect of the Hawk proc chance by rank
+- Improved Aspect of the Hawk haste amount and duration
 - Additional hitbox behavior for very large targets
