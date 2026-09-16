@@ -4,7 +4,7 @@ Reference information for **Hunter pet damage formulas in WoW Classic**.
 
 For happiness, loyalty, focus, Training Points, and general pet mechanics, see [[Pet Fundamentals]].
 
-For pet families and abilities, see [[Pet Families & Abilities]].
+For pet families and abilities, see [[Pet Families and Abilities]].
 
 ---
 
