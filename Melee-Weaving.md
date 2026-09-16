@@ -6,15 +6,13 @@ Reference information for **Hunter melee weaving in WoW Classic**.
 
 ## 🦖 What is Melee Weaving?
 
-Melee weaving is the practice of adding melee attacks into your ranged rotation without significantly delaying your ranged attacks.
+Melee weaving is adding melee attacks into your ranged rotation without significantly delaying ranged attacks.
 
-Hunters can do this because ranged and melee attacks operate independently.
+Ranged and melee attacks operate independently, allowing you to use the downtime between Auto Shots to move in, attack, and move back out.
 
-The basic idea is:
+Basic weave:
 
-`Auto Shot → Move In → Melee Attack → Move Out → Auto Shot`
-
-The goal is to use the downtime between ranged attacks to add extra melee damage.
+`Auto Shot → Move In → Raptor Strike → Move Out → Auto Shot`
 
 For Auto Shot timing, movement, retry time, and range behavior, see [[Shot Mechanics]].
 
@@ -24,41 +22,30 @@ For Auto Shot timing, movement, retry time, and range behavior, see [[Shot Mecha
 
 Ranged and melee attacks operate independently.
 
-A melee attack that is ready but cannot attack because the target is out of range simply waits until the game is able to perform the attack again.
+If a melee attack is ready but the target is out of range, the attack waits until the game is able to attempt it again.
 
-Once the Hunter is back in melee range, the attack can occur.
-
-There appears to be a hidden retry behavior involved when an attack cannot be performed, similar in concept to Auto Shot retry time, but the exact event is hidden.
-
-This is also why pre-queuing Raptor Strike can sometimes cause a noticeable delay.
+There appears to be a hidden retry behavior when a melee attack cannot occur. This is why pre-queuing Raptor Strike can sometimes delay the attack after entering melee range.
 
 ---
 
-## 🦖 Raptor Strike & Yellow Attacks
+## 🦖 Raptor Strike
 
-Raptor Strike is an **on-next-swing** melee ability that converts your next main-hand melee attack into a **yellow attack**.
+Raptor Strike is an **on-next-swing** ability that converts your next melee attack into a **yellow attack**.
 
-This gives it several advantages over a normal white swing:
+Compared to a normal white swing, Raptor Strike:
 
-- Cannot be a glancing blow
+- Cannot glance
 - Uses the special attack table
-- Adds Raptor Strike's bonus damage
-- Can trigger melee effects such as Windfury
+- Adds bonus damage
+- Can proc Windfury
 
-### Important: Do Not Pre-Queue Raptor Strike
+### Do Not Pre-Queue Raptor Strike
 
-Raptor Strike should **not** be queued before entering melee range.
+Activate Raptor Strike **after entering melee range**.
 
-If it is activated while you are still out of melee range, the failed attack attempt can cause a delay before the game attempts the attack again.
+Pre-queuing it while out of range can cause a delay before the attack occurs.
 
-For the cleanest weave:
-
-1. Move into melee range
-2. Activate Raptor Strike
-3. Allow the attack to occur
-4. Move back out
-
-Ideal:
+Use:
 
 `Enter Melee → Activate Raptor Strike → Attack → Leave`
 
@@ -66,44 +53,30 @@ Avoid:
 
 `Queue Raptor Strike at Range → Move In → Delayed Attack`
 
-Because Raptor Strike replaces the next main-hand white swing, you do not receive both a normal main-hand white hit and Raptor Strike from the same swing.
-
 ---
 
 ## ⚪ White Attacks
 
-Normal melee swings are **white attacks**.
-
-White melee attacks can:
+Normal melee swings are **white attacks** and can:
 
 - Hit
 - Crit
 - Miss
 - Glance
 
-Against higher-level targets, glancing blows reduce the damage of normal melee swings.
-
-Raptor Strike avoids the glancing blow penalty because it converts the attack into a yellow attack.
+Raptor Strike is a yellow attack and therefore cannot be a glancing blow.
 
 ---
 
-## 🔄 Basic Weave
+## 🧠 Advanced Weaving
 
-A basic melee weave looks like:
+If Raptor Strike is still on cooldown but you have an open ranged window, you can use it for a normal melee swing.
 
-`Auto Shot → Move In → Raptor Strike → Move Out → Auto Shot`
+Example:
 
-A typical sequence is:
+`Auto Shot → Move In → White Swing → Move Out → Auto Shot`
 
-1. Fire Auto Shot
-2. Move toward the target during the ranged cooldown
-3. Enter melee range
-4. Activate Raptor Strike
-5. Allow the melee attack to occur
-6. Move back to ranged position
-7. Resume ranged attacks
-
-The goal is simply to add the melee attack without unnecessarily delaying your ranged attacks.
+This lets you add extra melee damage between Raptor Strike weaves without waiting for Raptor Strike to come back up.
 
 ---
 
@@ -111,11 +84,11 @@ The goal is simply to add the melee attack without unnecessarily delaying your r
 
 Both **Raptor Strike** and **Wing Clip** can proc Windfury.
 
-When Windfury procs, its extra attack occurs **immediately on the same server tick**.
+When Windfury procs, the extra attack occurs **immediately on the same server tick**.
 
-Wing Clip is useful during a melee weave because it provides another opportunity to trigger Windfury while already in melee range.
+Wing Clip can be used during the weave for an additional Windfury proc opportunity.
 
-A useful Raptor Strike macro is:
+### Raptor Strike Macro
 
 ```lua
 #showtooltip
@@ -124,74 +97,54 @@ A useful Raptor Strike macro is:
 /startattack
 ```
 
-This macro:
+Use this macro **after entering melee range**.
 
-- Stops any current cast
+It:
+
+- Stops your current cast
 - Activates Raptor Strike
 - Starts your melee attack
-
-Use it **after entering melee range** to avoid pre-queuing Raptor Strike.
-
-Wing Clip can then be used during the same melee visit for an additional Windfury proc opportunity.
 
 ---
 
 ## 💪 Melee-Specific Buffs
 
-Melee weaving allows Hunters to benefit from effects that do not increase ranged damage.
-
-Examples include:
+Melee weaving allows Hunters to benefit from melee-only effects such as:
 
 - Juju Might
 - Juju Power
 - Strength food
-- Melee Attack Power buffs
-- Melee Crit buffs
+- Melee Attack Power
+- Melee Crit
 - Elemental Sharpening Stone
 - Windfury
 
-See [[Consumables]] for Hunter consumables.
+See [[Consumables]] for more information.
 
 ---
 
 ## 🏃 Movement Speed
 
-Movement speed directly affects the amount of time required to complete a melee weave.
+Movement speed makes weaving easier by reducing the time required to:
 
-Faster movement means:
+- Enter melee range
+- Return to ranged position
 
-- Faster entry into melee range
-- Faster return to ranged position
-- Less time spent away from ranged attacks
-
-Movement speed can therefore indirectly increase the value of melee weaving.
+This reduces the amount of ranged uptime lost during a weave.
 
 ---
 
 ## ✂️ Avoiding Ranged Delay
 
-The goal of melee weaving is to gain melee damage without unnecessarily sacrificing ranged damage.
+The goal is to gain melee damage without unnecessarily delaying your ranged attacks.
 
-Poor execution can cause:
+Poor timing can cause:
 
 - Auto Shot clipping
 - Auto Shot retry time
 - Lost ranged uptime
 
-See [[Shot Mechanics]] for Auto Shot cast time, cooldown, and retry behavior.
-
----
-
-## 🧠 When to Weave
-
-Melee weaving is useful when:
-
-- Raptor Strike is available
-- The target can safely be approached
-- Encounter mechanics allow the movement
-- You can return to ranged position without excessive delay
-
-Skipping a weave is better than forcing one that causes a large ranged delay or puts you in a bad position.
+See [[Shot Mechanics]] for Auto Shot timing and retry behavior.
 
 ---
 
@@ -200,12 +153,12 @@ Skipping a weave is better than forcing one that causes a large ranged delay or 
 | Mechanic | Behavior |
 |---|---|
 | **Ranged / Melee Attacks** | Operate independently |
-| **Melee Attack Out of Range** | Waits until another attack attempt can occur |
 | **Raptor Strike** | On-next-swing yellow melee attack |
-| **Raptor Strike Timing** | Activate only after entering melee range |
+| **Raptor Strike Timing** | Activate after entering melee range |
 | **Yellow Attacks** | Cannot glance |
 | **White Attacks** | Can glance |
-| **Windfury** | Extra attack occurs immediately on the same server tick |
+| **Advanced Weaving** | Use open ranged windows for extra white swings |
 | **Raptor Strike** | Can proc Windfury |
 | **Wing Clip** | Can proc Windfury |
-| **Movement Speed** | Reduces the time required to complete a weave |
+| **Windfury** | Extra attack occurs immediately on the same server tick |
+| **Movement Speed** | Reduces time spent completing the weave |
