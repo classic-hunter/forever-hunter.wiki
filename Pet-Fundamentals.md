@@ -1,6 +1,6 @@
 # 🐺 Pet Fundamentals
 
-Reference information for **Hunter pet behavior and progression in WoW Classic**.
+Reference information for **Hunter pet behavior, progression, and combat mechanics in WoW Classic**.
 
 ---
 
@@ -38,8 +38,6 @@ Lower-level food gives approximately:
 
 `50% Happiness`
 
-Keeping appropriately leveled food is therefore more efficient for maintaining a Happy pet.
-
 ---
 
 ## ❤️ Loyalty
@@ -63,17 +61,13 @@ Both the XP requirement and minimum time requirement must be met before gaining 
 
 Training Points are used to teach pet abilities and passive upgrades.
 
-The formula is:
+Formula:
 
 `Pet Level × (Loyalty Level - 1)`
 
 At level 60 and Loyalty 6:
 
 `60 × 5 = 300 Training Points`
-
-A max-level, max-loyalty pet therefore has:
-
-`300 Training Points`
 
 ---
 
@@ -93,7 +87,7 @@ Observed tick range:
 
 `~4.8–5.6 seconds`
 
-Focus regenerates in periodic server ticks rather than continuously.
+Focus regenerates in periodic ticks rather than continuously.
 
 ---
 
@@ -101,21 +95,19 @@ Focus regenerates in periodic server ticks rather than continuously.
 
 When multiple pet abilities are enabled for autocast, the pet prioritizes abilities from **left to right on the pet action bar**.
 
-The left-most available ability that:
+The left-most ability that:
 
-- Is off cooldown
+- Is ready
 - Has enough Focus
 - Can currently be used
 
-is given priority.
+is attempted first.
 
-This means pet action-bar placement can directly affect how the pet spends Focus.
-
-For example, placing a preferred damaging ability farther left gives it priority over lower-priority Focus spending abilities.
+This means action-bar placement can affect how your pet spends Focus.
 
 ---
 
-## ⚔️ Pet Attacks
+## ⚔️ Pet Attack Types
 
 Pet attacks behave similarly to player melee attacks.
 
@@ -125,28 +117,13 @@ Normal pet auto attacks are **white attacks**.
 
 ### Yellow Attacks
 
-Pet abilities such as Bite, Claw, and other damaging abilities behave as **yellow attacks**.
-
-These use the appropriate special attack behavior rather than the normal white swing behavior.
-
-Pet auto attack damage is affected by:
-
-- Pet base damage
-- Pet Attack Power
-- Happiness
-- Family damage modifier
-- Talents
-- Buffs
-
-See [[Attack Formulas]] for pet damage calculations.
+Pet damaging abilities such as Bite and Claw behave as **yellow attacks**.
 
 ---
 
 ## 🛡️ Pet Class Behavior
 
 Pets are treated as the **Warrior class** for applicable buff interactions.
-
-This can affect how certain class-based buffs and mechanics interact with the pet.
 
 ---
 
@@ -156,7 +133,7 @@ Pet attack speed determines how frequently normal white attacks occur.
 
 Different pets can have different base attack speeds.
 
-Attack speed can affect:
+Attack speed affects:
 
 - Auto attack frequency
 - Frenzy uptime
@@ -167,11 +144,56 @@ It does not change the Focus cost or cooldown of pet abilities.
 
 ---
 
+# 🧮 Pet Attack Formulas
+
+## 🐾 Pet Auto Attack
+
+Pet auto attack damage is based on:
+
+- Pet base DPS
+- Pet Attack Power
+- Pet swing speed
+- Happiness
+- Pet family modifier
+- Talents
+- Racial bonuses
+- Gear bonuses
+
+Formula:
+
+`(PetBaseDPS + AP / 14) × HappinessMod × FamilyMod × UnleashedFury × BestialWrath × OrcCommandMod × BeastMasterMod × AQGearMod × PetSwingSpeed`
+
+---
+
+## 🦷 Pet Abilities
+
+Pet damaging abilities use:
+
+`RankDmg × HappinessMod × FamilyMod × UnleashedFury × BestialWrath × OrcCommandMod × BeastMasterMod × AQGearMod`
+
+Unlike pet auto attacks, pet abilities do not use:
+
+`PetSwingSpeed`
+
+---
+
+## 📊 Pet Damage Modifiers
+
+| Modifier | Effect |
+|---|---|
+| `HappinessMod` | 75%, 100%, or 125% based on happiness |
+| `FamilyMod` | Damage modifier based on pet family |
+| `UnleashedFury` | Increased pet damage from talent |
+| `BestialWrath` | Increased pet damage while active |
+| `OrcCommandMod` | Orc Command racial pet damage bonus |
+| `BeastMasterMod` | Beastmaster set pet damage bonus |
+| `AQGearMod` | AQ set pet damage bonus |
+
+---
+
 ## 👁️ Pet Range
 
 Pets despawn when they move outside of the Hunter's **view range**.
-
-Because this is tied to view distance rather than a normal ability range, the exact practical distance can vary with the game's visibility behavior.
 
 ---
 
