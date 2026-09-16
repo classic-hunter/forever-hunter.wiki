@@ -20,7 +20,7 @@ Agility also increases:
 - Armor
 - Dodge Chance
 
-> **TODO:** Verify exact Agility required for 1% Crit at level 60.
+At level 60, every 53 Agility gives 1% Crit chance.
 
 ---
 
