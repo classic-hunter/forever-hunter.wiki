@@ -8,7 +8,7 @@ The focus is on how Hunter mechanics actually work, including details that are n
 
 ---
 
-## 📚 Quick Reference
+## 📚 Hunter Mechanics
 
 | Page | Covers |
 |---|---|
@@ -18,7 +18,21 @@ The focus is on how Hunter mechanics actually work, including details that are n
 | [[Shot Mechanics]] | Auto Shot cast time, cooldown, retry time, movement, haste |
 | [[Melee Weaving]] | Raptor Strike, white/yellow attacks, Windfury, weaving mechanics |
 | [[Spell and Ability Mechanics]] | Aimed Shot, Multi-Shot, Arcane Shot, Serpent Sting, traps, Feign Death, Aspects |
+
+---
+
+## 🐺 Pet Mechanics
+
+| Page | Covers |
+|---|---|
 | [[Pets]] | Pet loyalty, happiness, damage, and progression |
+
+---
+
+## 📖 Reference
+
+| Page | Covers |
+|---|---|
 | [[Consumables]] | Damage, mana, survival, protection, and engineering consumables |
 
 ---
