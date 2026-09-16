@@ -12,12 +12,12 @@ The focus is on how Hunter mechanics actually work, including details that are n
 
 | Page | Covers |
 |---|---|
-| [[Ranged Attack Table]] | Hit, miss, crit suppression, weapon skill, block |
-| [[Attack Formulas]] | Ranged, melee, spell, and pet damage formulas |
-| [[Stat Mechanics]] | Agility, RAP, AP, Hit, Crit, Intellect, Stamina, Spirit |
-| [[Shot Mechanics]] | Auto Shot cast time, cooldown, retry time, movement, haste |
-| [[Melee Weaving]] | Raptor Strike, white/yellow attacks, Windfury, weaving mechanics |
-| [[Spell and Ability Mechanics]] | Aimed Shot, Multi-Shot, Arcane Shot, Serpent Sting, traps, Feign Death, Aspects |
+| [[Ranged Attack Table]] | Hit, miss, crit suppression, weapon skill, and block |
+| [[Attack Formulas]] | Ranged, melee, and spell damage formulas |
+| [[Stat Mechanics]] | Agility, RAP, AP, Hit, Crit, Intellect, Stamina, and Spirit |
+| [[Shot Mechanics]] | Auto Shot cast time, cooldown, retry time, movement, range, and haste |
+| [[Melee Weaving]] | Raptor Strike, white attacks, Windfury, and weaving mechanics |
+| [[Spell and Ability Mechanics]] | Aimed Shot, Multi-Shot, Arcane Shot, Serpent Sting, traps, Feign Death, and Aspects |
 
 ---
 
@@ -25,7 +25,9 @@ The focus is on how Hunter mechanics actually work, including details that are n
 
 | Page | Covers |
 |---|---|
-| [[Pet Fundamentals]] | Pet loyalty, happiness, damage, and progression |
+| [[Pet Fundamentals]] | Happiness, loyalty, Training Points, Focus, attack types, and core pet mechanics |
+| [[Pet Families and Abilities]] | Family differences, attack speed, trainable abilities, cooldowns, and notable pet abilities |
+| [[Pet Attack Formulas]] | Auto attack, Bite, Claw, Lightning Breath, and Scorpid Poison formulas |
 
 ---
 
@@ -33,8 +35,8 @@ The focus is on how Hunter mechanics actually work, including details that are n
 
 | Page | Covers |
 |---|---|
-| [[Consumables]] | Damage, mana, survival, protection, and engineering consumables |
-| [[Ammo and Quivers]] | Ammo, quivers, and attack speeds |
+| [[Consumables]] | Damage, mana, survival, protection, and Engineering consumables |
+| [[Ammo and Quivers]] | Ammunition damage, arrows, bullets, quivers, ammo pouches, and ranged haste |
 
 ---
 
