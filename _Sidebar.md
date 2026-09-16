@@ -19,3 +19,4 @@
 ## Reference
 - [[Consumables]]
 - [[Ammo and Quivers]]
+- [[Hunter Macros]]
