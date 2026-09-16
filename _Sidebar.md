@@ -1,5 +1,7 @@
 # 🏹 Classic Hunter Wiki
 
+- [[Home]]
+
 ## Hunter Mechanics
 - [[Ranged Attack Table]]
 - [[Attack Formulas]]
@@ -9,7 +11,7 @@
 - [[Spell and Ability Mechanics]]
 
 ## Pet Mechanics
-- [[Pets]]
+- [[Pet Fundamentals]]
 
 ## Reference
 - [[Consumables]]
