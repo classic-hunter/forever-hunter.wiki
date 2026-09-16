@@ -25,8 +25,9 @@ The focus is on how Hunter mechanics actually work, including details that are n
 
 | Page | Covers |
 |---|---|
-| [[Pet Fundamentals]] | Happiness, loyalty, Training Points, Focus, attack types, and core pet mechanics |
-| [[Pet Families and Abilities]] | Family differences, attack speed, trainable abilities, cooldowns, and notable pet abilities |
+| [[Pet Fundamentals]] | Happiness, loyalty, Training Points, Focus, autocast priority, and core pet mechanics |
+| [[Pet Stat Mechanics]] | Strength, Agility, AP, Crit, Hit, Stamina, Armor, and pet stat behavior |
+| [[Pet Families and Abilities]] | Family differences, attack speed, trainable abilities, and ability cooldowns |
 | [[Pet Attack Formulas]] | Auto attack, Bite, Claw, Lightning Breath, and Scorpid Poison formulas |
 
 ---
@@ -37,6 +38,7 @@ The focus is on how Hunter mechanics actually work, including details that are n
 |---|---|
 | [[Consumables]] | Damage, mana, survival, protection, and Engineering consumables |
 | [[Ammo and Quivers]] | Ammunition damage, arrows, bullets, quivers, ammo pouches, and ranged haste |
+| [[Hunter Macros]] | Auto Shot, melee weaving, pet control, Feign Death, traps, and utility macros |
 
 ---
 
