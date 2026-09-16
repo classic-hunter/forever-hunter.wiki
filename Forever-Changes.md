@@ -1,6 +1,6 @@
 # ♾️ WoW Forever Changes
 
-Documented Hunter and pet changes found in **WoW Forever** compared with standard WoW Classic.
+Datamined Hunter and pet changes found in **WoW Forever** compared with standard WoW Classic.
 
 Current findings are based on:
 
