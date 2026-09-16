@@ -6,7 +6,7 @@ Pets use **Warrior-class stat conversions** for applicable stats.
 
 For damage formulas, see [[Pet Attack Formulas]].
 
-For family modifiers and abilities, see [[Pet Families & Abilities]].
+For family modifiers and abilities, see [[Pet Families and Abilities]].
 
 ---
 
