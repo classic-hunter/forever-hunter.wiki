@@ -25,7 +25,7 @@ The focus is on how Hunter mechanics actually work, including details that are n
 
 | Page | Covers |
 |---|---|
-| [[Pets]] | Pet loyalty, happiness, damage, and progression |
+| [[Pet Fundamentals]] | Pet loyalty, happiness, damage, and progression |
 
 ---
 
