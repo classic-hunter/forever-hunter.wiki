@@ -112,7 +112,7 @@ Important mechanics for Hunter spells and abilities, including:
 
 ---
 
-## 🐺 Pets
+## 🐺 Pet Mechanics
 
 ### 🐾 [[Pets]]
 
