@@ -12,7 +12,9 @@
 
 ## Pet Mechanics
 - [[Pet Fundamentals]]
+- [[Pet Families & Abilities]]
+- [[Pet Attack Formulas]]
 
 ## Reference
 - [[Consumables]]
-- [[Ammo and Quivers]]
+- [[Ammo & Quivers]]
