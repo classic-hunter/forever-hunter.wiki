@@ -34,7 +34,7 @@ Faster attack speed means more frequent white attacks but does not inherently in
 
 These modifiers are applied as part of pet damage calculations.
 
-See [[Pet Fundamentals]] for the full pet attack formulas.
+See [[Pet Attack Formulas]] for the full pet attack formulas.
 
 ---
 
