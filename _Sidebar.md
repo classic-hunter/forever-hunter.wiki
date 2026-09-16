@@ -14,6 +14,7 @@
 - [[Pet Fundamentals]]
 - [[Pet Families and Abilities]]
 - [[Pet Attack Formulas]]
+- [[Pet Stat Mechanics]]
 
 ## Reference
 - [[Consumables]]
