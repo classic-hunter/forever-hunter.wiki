@@ -34,6 +34,7 @@ The focus is on how Hunter mechanics actually work, including details that are n
 | Page | Covers |
 |---|---|
 | [[Consumables]] | Damage, mana, survival, protection, and engineering consumables |
+| [[Ammo and Quivers]] | Ammo, quivers, and attack speeds |
 
 ---
 
