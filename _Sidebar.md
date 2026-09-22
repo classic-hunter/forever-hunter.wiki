@@ -1,6 +1,7 @@
 # 🏹 Classic Hunter Wiki
 
 - [[Home]]
+- [[Forever Beta Changes]]
 
 ## Hunter Mechanics
 - [[Ranged Attack Table]]
