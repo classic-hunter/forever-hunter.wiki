@@ -23,17 +23,6 @@ Current findings are based on beta client data and in-game testing.
 
 ## ✨ New Hunter Abilities
 
-### NEW — Lacerate
-Not present in Classic.
-
-**Damage:** `147 / 231 / 322 / 406`  
-**Mana:** `40 / 65 / 80 / 95`  
-**Levels:** `30 / 40 / 50 / 60`
-
-- Instant melee ability
-- Requires a melee weapon
-- Bleeds the target over **21 sec**
-
 ### NEW — Summon Hawk
 Granted by the **Beast Mastery talent**, with later ranks learned from the trainer.
 
