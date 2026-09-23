@@ -8,6 +8,7 @@ Current findings are based on beta client data and in-game testing.
 - [🏹 Hunter Ability Changes](#-hunter-ability-changes)
 - [🪤 Trap Changes](#-trap-changes)
 - [⚙️ Hunter Mechanics](#️-hunter-mechanics)
+- [🆕 Hunter Races](#-hunter-races)
 - [🧬 Racial Changes](#-racial-changes)
 - [🐺 Pet Stat Scaling](#-pet-stat-scaling)
 - [⚡ Pet Focus Regeneration](#-pet-focus-regeneration)
@@ -86,7 +87,7 @@ Granted by the **Survival talent**.
 - Each tick gains **3% RAP**
 - Ticks can **crit** using ranged Crit
 - DoT damage is **dynamic** and does not snapshot Attack Power
-- Changes to RAP while active affect later ticks
+- Changes to RAP while active affect subsequent ticks
 - Classic Spell Power scaling removed
 
 **Classic Total Base Damage:** `20 / 40 / 80 / 140 / 210 / 290 / 385 / 490 / 555`  
@@ -95,10 +96,11 @@ Granted by the **Survival talent**.
 ### Damage over Time
 - Damage-over-time effects can now **crit**
 - Hunter DoTs use **ranged Crit**
-- DoTs dynamically recalculate damage instead of snapshotting Attack Power
+- DoTs dynamically recalculate damage rather than snapshotting Attack Power when applied
 
 ### Raptor Strike
 - Bonus damage progression changed
+- Rank 1 Mana cost reduced from ~~15~~ to **10 Mana**
 - Tooltip explicitly uses **melee weapon damage + bonus damage**
 
 **Classic Bonus Damage:** `5 / 11 / 21 / 34 / 50 / 80 / 110 / 140`  
@@ -149,8 +151,16 @@ Changed from flat damage to:
 
 **Melee AP:** `50 / 70 / 90 / 110`
 
+### Aspect of the Monkey
+- Now has a **100 yd aura range**
+- The aura range allows the pet to benefit from the Aspect
+
 ### Eyes of the Beast
 - Duration increased from ~~1 min~~ to **2 min**
+
+### Disengage
+- Tooltip now explicitly states that it **reduces threat and disables auto-attack**
+- This clarifies the existing behavior rather than introducing a new mechanic
 
 ### Feign Death
 Feign Death still lasts up to **360 sec**. If it is not cancelled before the full duration expires, the Hunter **actually dies**.
@@ -169,9 +179,11 @@ Feign Death still lasts up to **360 sec**. If it is not cancelled before the ful
 ### Frost Trap
 - Cooldown increased from ~~15 sec~~ to **30 sec**
 
-Trap tooltips now distinguish between **Fire Traps** and **Frost Traps** rather than simply limiting the Hunter to one trap.
-
-The old tooltip text stating that traps can only be placed out of combat has also been removed. Actual in-combat behavior still needs to be treated separately from tooltip wording until confirmed.
+### Trap Mechanics
+- Traps can now be placed **in combat**
+- **Fire and Frost traps have independent cooldowns**
+- Tooltips indicate that one Fire Trap and one Frost Trap should be able to coexist
+- **Known bug:** Fire and Frost traps currently cannot both be active at the same time
 
 ## ⚙️ Hunter Mechanics
 
@@ -187,6 +199,12 @@ The old tooltip text stating that traps can only be placed out of combat has als
 - Melee attacks currently **reset the ranged swing timer**
 - This significantly affects melee weaving
 - It is currently unclear whether this behavior is intended
+
+## 🆕 Hunter Races
+WoW Forever expands Hunter availability to additional races.
+
+- **NEW — Human Hunters**
+- **NEW — Skyborne Hunters**
 
 ## 🧬 Racial Changes
 
@@ -231,6 +249,7 @@ Unlike standard Classic, pets now inherit several stats from the Hunter:
 - Individual pets may have different attack speeds
 - Pet damage is currently **not normalized by attack speed**
 - It is unclear whether the lack of normalization is intended
+- Pets despawn at approximately **100 yd** from the Hunter
 
 ## 🐺 Pet Ability Changes
 
@@ -282,10 +301,12 @@ New Rank 4 at **level 60**, dealing **132 Nature damage within 8 yards**. **60 F
 ### Beast Mastery
 - ~~Improved Aspect of the Hawk~~ replaced by **Deadly Aspects**, giving Auto Shot a chance to increase ranged attack speed while Aspect of the Hawk is active, or melee auto attacks a chance to increase melee attack speed while Aspect of the Beast is active
 - **Endurance Training** now increases pet Health and Armor
-- **Improved Aspect of the Monkey** now also gives the pet 50% of its effect
+- **Improved Aspect of the Monkey** reduced from **5 ranks to 3** and now also gives the pet **50% of the Aspect's effect**
 - **Bestial Swiftness** no longer specifies outdoors only
-- **Unleashed Fury** and **Ferocity** now also affect Hawks
+- **Unleashed Fury** now also affects Hawks; Rank 1 reduced from ~~4%~~ to **3%**
 - **Improved Mend Pet** also reduces Mend Pet Mana cost
+- **Ferocity** now also affects Hawks; Rank 1 reduced from ~~3%~~ to **2% Crit**
+- **Spirit Bond** heals more frequently; Rank 2 changes from ~~2% every 10 sec~~ to **1% every 5 sec**
 - **Intimidation** also gives the pet's attack +100% Crit chance
 - **Bestial Discipline** also allows part of the Hunter's Mana regeneration to continue while casting
 - **NEW — Focused Fire** — increases all damage dealt by you and your pet while your pet is active
@@ -295,10 +316,11 @@ New Rank 4 at **level 60**, dealing **132 Nature damage within 8 yards**. **60 F
 
 ### Marksmanship
 - ~~Lethal Shots~~ replaced by **Lethal Attacks**, increasing Crit chance with all attacks
-- **Efficiency** now also reduces Mana cost of melee abilities
+- **Efficiency** now also reduces Mana cost of melee abilities; Rank 5 increased from ~~10%~~ to **15%**
+- **Improved Arcane Shot** Rank 1 cooldown reduction increased from ~~0.2 sec~~ to **0.3 sec** and does not reduce abilities sharing Arcane Shot's cooldown
 - **Hawk Eye** moved to Tier 1
 - **Mortal Shots** now affects all ranged abilities
-- **Barrage** now also affects Aimed Shot
+- **Barrage** now also affects Aimed Shot; Rank 3 reduced from ~~15%~~ to **10%**
 - **Trueshot Aura** moved earlier in the tree
 - **NEW — Improved Stings** — increases Serpent Sting damage, reduces Viper Sting cooldown, and increases Scorpid Sting duration
 - **NEW — Careful Aim** — increases Attack Power based on Intellect
@@ -316,7 +338,7 @@ New Rank 4 at **level 60**, dealing **132 Nature damage within 8 yards**. **60 F
 - **Deflection** now gives **2% Parry per rank**
 - **Entrapment** now roots affected targets when traps trigger
 - **Savage Strikes** now affects all melee abilities
-- **Improved Wing Clip** reduced from 5 ranks to 3
+- **Improved Wing Clip** reduced from **5 ranks to 3**
 - **Surefooted** now reduces movement-impairing duration instead of providing resistance
 - **Counterattack** now deals weapon-based damage
 - **Lightning Reflexes** reduced from **3% to 2% Agility per rank**
@@ -348,3 +370,4 @@ New Rank 4 at **level 60**, dealing **132 Nature damage within 8 yards**. **60 F
 ## 🐛 Known Beta Bugs
 - **Aspect of the Hawk Rank 6** currently shows **55 RAP**, breaking the expected rank progression; reported as a bug
 - **Hunter's Mark Rank 4** currently shows **71 RAP**, lower than Rank 3; reported as a bug
+- **Fire and Frost traps** currently cannot both remain active despite their independent cooldowns and tooltip wording indicating that one of each should be allowed
