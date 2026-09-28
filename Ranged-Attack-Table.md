@@ -119,13 +119,14 @@ A ranged attack can result in:
 
 - Miss
 - Hit
+- Block (facing the front)
 - Critical Strike
 
 Ranged attacks use a **two-roll system**.
 
 Observed Crit rate is approximately:
 
-`Crit Chance × (1 - Miss Chance)`
+`Crit Chance × (1 - Miss Chance - Block)`
 
 ---
 
