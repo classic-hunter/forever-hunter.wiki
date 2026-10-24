@@ -1,4 +1,3 @@
-```markdown
 # ♾️ WoW Forever Hunter Changes
 
 Documented Hunter and pet changes in **WoW Forever** compared with standard WoW Classic.
