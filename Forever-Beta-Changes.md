@@ -634,6 +634,8 @@ Skyborne are a **new race in WoW Forever** and can be Hunters on either faction.
 
 - **Aspect of the Hawk Rank 6** currently grants **55 RAP**, breaking the expected rank progression
 - **Hunter's Mark Rank 4** currently grants **71 RAP**, lower than Rank 3
+- Trueshot Aura Rank 4 currently grants 50 RAP instead of 100 RAP
 - Pet **spell avoidance** does not appear to apply consistently to every pet
-- Melee attacks currently **reset the ranged swing timer**, significantly affecting melee weaving
-```
+- Melee attacks **reset the ranged swing timer**
+- Pet stat gains for Stamina are not applying to the pet
+
