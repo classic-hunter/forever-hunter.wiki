@@ -632,10 +632,66 @@ Skyborne are a **new race in WoW Forever** and can be Hunters on either faction.
 
 # 🐛 Known Forever Bugs
 
-- **Aspect of the Hawk Rank 6** currently grants **55 RAP**, breaking the expected rank progression
-- **Hunter's Mark Rank 4** currently grants **71 RAP**, lower than Rank 3
-- Trueshot Aura Rank 4 currently grants 50 RAP instead of 100 RAP
-- Pet **spell avoidance** does not appear to apply consistently to every pet
-- Melee attacks **reset the ranged swing timer**
-- Pet stat gains for Stamina are not applying to the pet
+- **Pet Defensive does not behave correctly**
+  - Defensive can behave more like Assist, causing the pet to attack targets the Hunter attacks instead of waiting for the Hunter or pet to be attacked.
 
+- **Pet Stamina does not increase pet Health**
+  - Stamina gained directly by the pet, including effects such as Great Stamina, does not appear to increase pet Health.
+
+- **Shaman totems can consume Hunter traps**
+  - Hunter traps can be triggered or consumed by Shaman totems other than Grounding Totem.
+
+- **Auto Shot can cancel when rapidly switching targets**
+  - Quickly changing targets can cancel Auto Shot and may also cause an unintended switch to melee attack behavior.
+
+- **Beast Lore does not display complete information**
+  - Beast Lore does not provide all expected creature and pet information.
+
+- **Pet happiness can randomly reset to maximum**
+  - Pet happiness can unexpectedly jump to maximum under certain feeding, dismissing, or resummoning conditions.
+
+- **Hawk and Aspect stance state can report incorrectly**
+  - Hunter Hawk/Aspect interactions can cause the stance API to report no active stance despite an Aspect being active.
+
+- **Auto Shot can automatically acquire another target**
+  - If the current target dies during an Auto Shot cast, the Hunter can automatically begin attacking another nearby target.
+
+- **Target of Target does not update correctly with Hunters and pets**
+  - NPC Target of Target information can fail to update correctly during Hunter and pet interactions.
+
+- **Human and Orc racial Crit interactions can behave incorrectly**
+  - Racial Crit bonuses have been reported as not applying consistently to Hunter ranged attacks.
+
+- **Auto Shot sound can fail while casting Aimed Shot**
+  - Auto Shot still fires, but its sound can fail to play while overlapping certain Hunter casts.
+
+- **Pet family abilities do not reliably autocast**
+  - Abilities such as Boar Charge and other unique pet abilities may fail to autocast when enabled.
+
+- **Passive pets can continue following their target**
+  - Under certain Passive and Stay interactions, the pet can continue tracking an enemy instead of returning to its assigned position.
+
+- **Hunter abilities can trigger the Auto Shot retry timer**
+  - Shots, Stings, `/startattack`, and melee-weaving interactions can introduce an additional Auto Shot retry delay.
+
+- **Unique pet attack speeds can behave incorrectly**
+  - Pets with unique attack speeds can lose or fail to retain their expected attack-speed behavior after pet training or related state changes.
+
+- **Pets can lose abilities after relogging or automatic dismissal**
+  - Unique family abilities can disappear after relogging or automatic pet dismissals such as flight paths.
+
+- **Melee attacks reset the ranged swing timer**
+  - A melee swing resets the Hunter's ranged swing timer.
+  - Ranged attacks do not similarly reset the melee swing timer.
+
+- **Pet spell avoidance is inconsistent**
+  - Pets appear to receive approximately **50% spell damage avoidance**, but the effect does not apply consistently to every pet.
+
+- **Aspect of the Hawk Rank 6 tooltip is incorrect**
+  - Currently shows **55 RAP**, breaking the expected rank progression.
+
+- **Hunter's Mark Rank 4 tooltip is incorrect**
+  - Currently shows **71 RAP**, lower than Rank 3.
+
+- **Trueshot Aura final rank tooltip is incorrect**
+  - Final rank currently shows **50 Attack Power** instead of the expected **100 Attack Power**.
