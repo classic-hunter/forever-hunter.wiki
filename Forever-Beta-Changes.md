@@ -694,4 +694,4 @@ Skyborne are a **new race in WoW Forever** and can be Hunters on either faction.
   - Currently shows **71 RAP**, lower than Rank 3.
 
 - **Trueshot Aura final rank tooltip is incorrect**
-  - Final rank currently shows **50 Attack Power** instead of the expected **100 Attack Power**.
+  - Final rank currently shows **50 RAP** instead of the expected **100 RAP**.
