@@ -21,6 +21,7 @@ The focus is on how Hunter mechanics actually work, including details that are n
 | [[Shot Mechanics]] | Auto Shot cast time, cooldown, retry time, movement, range, and haste |
 | [[Melee Weaving]] | Raptor Strike, white attacks, Windfury, and weaving mechanics |
 | [[Ability Mechanics]] | Aimed Shot, Multi-Shot, Arcane Shot, Serpent Sting, traps, Feign Death, and Aspects |
+| [[Hunter Testing Methodology]] | Detail on testing methodology for ability formulas |
 
 ---
 
