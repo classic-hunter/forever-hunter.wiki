@@ -170,11 +170,9 @@ A useful approximation is:
 
 ---
 
-<!-- IMAGE PLACEHOLDER
-![Anatomy of a Melee Weave](IMAGE_URL_HERE)
--->
+![Anatomy of a Melee Weave](https://raw.githubusercontent.com/classic-hunter/forever-hunter/master/anatomy%20of%20weave.png)
 
-> **Image placeholder:** Anatomy of a Melee Weave — top-down range diagram showing melee range, dead zone, ranged boundary, movement distance, reaction points, and example weave timing.
+> Anatomy of a Melee Weave — top-down range diagram showing melee range, dead zone, ranged boundary, movement distance, reaction points, and example weave timing.
 
 ---
 
