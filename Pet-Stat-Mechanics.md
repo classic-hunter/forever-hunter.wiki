@@ -1,167 +1,135 @@
-# 🐺 Pet Stat Mechanics
+# 📊 Pet Stat Mechanics
 
-Reference information for **Hunter pet stats in WoW Classic**.
+Current Hunter pet stat scaling mechanics in WoW Forever.
 
-Pets use **Warrior-class stat conversions** for applicable stats.
-
-For damage formulas, see [[Pet Attack Formulas]].
-
-For family modifiers and abilities, see [[Pet Families and Abilities]].
+This page focuses on **how pet stats currently work**, including Hunter-to-pet scaling and mechanics that are not obvious from tooltips.
 
 ---
 
-## 💪 Strength
+## Summary
 
-Strength increases pet Attack Power.
+| Hunter Stat | Pet Benefit |
+|---|---:|
+| Stamina | **2 Pet Health per 1 Stamina** |
+| Armor | **30% of Hunter Armor** |
+| Highest Attack Power | **10% Pet Attack Power** |
+| Highest Crit Chance | **100% inherited Crit chance** |
 
-`1 Strength = 2 Attack Power`
-
----
-
-## 🐾 Agility
-
-Agility provides:
-
-- Critical Strike
-- Armor
-- Dodge
-
-At level 60:
-
-`20 Agility = 1% Critical Strike`
-
-Agility does **not** increase pet Attack Power.
+Pets also benefit from **Expertise** and applicable racial Crit bonuses.
 
 ---
 
-## ⚔️ Attack Power
+## Attack Power
 
-Pet Attack Power increases melee damage.
+Pets inherit **10% of the Hunter's highest Attack Power value**.
 
-`14 Attack Power = 1 Pet DPS`
+The game uses whichever is higher:
 
-Damage added to each auto attack:
+- Ranged Attack Power
+- Melee Attack Power
 
-`AP / 14 × Pet Swing Speed`
+Formula:
 
-Example:
+`Inherited Pet AP = max(RAP, MAP) × 0.10`
 
-`140 AP = 10 DPS`
+This inherited Attack Power is added to the pet's own Attack Power.
 
-With a 2.0 attack speed:
+Pet Strength still follows the normal pet conversion:
 
-`10 × 2.0 = 20 additional damage per swing`
+`1 Strength = 2 Pet Attack Power`
 
-See [[Pet Attack Formulas]] for the full damage formula.
+Pet Agility does **not** grant Attack Power.
 
----
-
-## 💥 Critical Strike
-
-Pet critical strike chance is increased by Agility.
-
-At level 60:
-
-`20 Agility = 1% Crit`
-
-Hunter Crit does **not** transfer to the pet.
+See [[Pet Attack Formulas]] for damage calculations.
 
 ---
 
-## 🎯 Hit
+## Critical Strike
 
-Pets use their own Hit chance.
+Pets inherit **100% of the Hunter's higher Crit chance**.
 
-Hunter Hit does **not** transfer to the pet.
+The game uses whichever is higher:
 
-Pet normal melee attacks behave as **white attacks**, while damaging pet abilities behave as **yellow attacks**.
+- Ranged Crit
+- Melee Crit
 
----
+Applicable racial Crit bonuses can also affect the pet.
 
-## ❤️ Stamina
+At level 60, pet Agility also contributes to the pet's own Crit chance.
 
-Stamina increases pet health.
-
-At higher levels:
-
-`1 Stamina ≈ 10 Health`
-
-Total health can also vary based on the pet's family modifier.
+`20 Agility ≈ 1% Crit`
 
 ---
 
-## 🛡️ Armor
+## Stamina and Health
 
-Armor reduces incoming physical damage.
+Hunter Stamina contributes directly to pet Health.
 
-Pet Armor can come from:
+`1 Hunter Stamina = 2 Pet Health`
 
-- Base pet stats
-- Agility
-- Family armor modifier
-- Natural Armor training
-- External buffs
+This is direct Health scaling rather than granting the pet additional Stamina.
+
+Pet Stamina still contributes to Health through the pet's normal stat conversion.
 
 ---
 
-## 🔥 Resistances
+## Armor
 
-Pets can have resistance to:
+Pets inherit **30% of the Hunter's Armor**.
 
-- Arcane
-- Fire
-- Frost
-- Nature
-- Shadow
+`Inherited Pet Armor = Hunter Armor × 0.30`
 
-Resistance can come from training and external buffs.
+This is added to the pet's own Armor.
 
----
+Pet family Armor modifiers are applied separately.
 
-## 📈 Hunter Stat Scaling
-
-In original WoW Classic, pets do **not** inherit stats from the Hunter.
-
-Hunter:
-
-- Attack Power
-- Hit
-- Crit
-- Stamina
-- Armor
-- Resistances
-
-do not directly transfer to the pet.
-
-The pet's stats are calculated independently.
+See [[Pet Families and Abilities]] for family modifiers.
 
 ---
 
-## 🐾 Family Modifiers
+## Expertise
 
-Pet families can modify:
+Pets benefit from **Expertise**.
 
-- Damage
-- Health
-- Armor
-
-These are applied separately from the pet's normal stats.
-
-See [[Pet Families & Abilities]] for family modifiers.
+Expertise reduces the chance for pet melee attacks to be dodged or parried.
 
 ---
 
-## 📋 Quick Reference
+## External Buffs
 
-| Stat | Pet Effect |
-|---|---|
-| **Strength** | 2 AP per point |
-| **Agility** | Crit, Armor, Dodge |
-| **Agility → Crit** | 20 Agility = 1% Crit at level 60 |
-| **Attack Power** | 14 AP = 1 DPS |
-| **Stamina** | ~10 Health per point |
-| **Armor** | Reduces physical damage |
-| **Hit** | Independent from Hunter Hit |
-| **Crit** | Independent from Hunter Crit |
-| **Hunter Stat Scaling** | None |
-| **Pet Stat Class** | Warrior |
+Pets no longer gain stats from normal external player buffs.
+
+Pet scaling instead comes from:
+
+- The pet's own base stats
+- Pet training
+- Hunter stat inheritance
+- Talents or effects specifically designed to affect the pet
+
+---
+
+## Family Modifiers
+
+Pet families have separate Health, Armor, and Damage modifiers.
+
+These are independent of Hunter stat inheritance.
+
+For example, a family with an Armor modifier above `1.00` will still receive its normal family Armor adjustment in addition to inherited Hunter Armor.
+
+See [[Pet Families and Abilities]] for the full modifier table.
+
+---
+
+## Related Mechanics
+
+- [[Pet Fundamentals]]
+- [[Pet Attack Formulas]]
+- [[Pet Families and Abilities]]
+
+---
+
+## Testing Notes
+
+The values above are based on current WoW Forever behavior and in-game testing.
+
+*Sixx's Notes: Pet stat inheritance should be tested independently from direct pet stat bonuses whenever possible, since family modifiers and trained pet stats can otherwise obscure the inherited amount.*
