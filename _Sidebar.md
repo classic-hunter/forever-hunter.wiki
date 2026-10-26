@@ -9,7 +9,8 @@
 - [[Stat Mechanics]]
 - [[Shot Mechanics]]
 - [[Melee Weaving]]
-- [[Spell and Ability Mechanics]]
+- [[Ability Mechanics]]
+- [[Hunter Testing Methodology]]
 
 ## Pet Mechanics
 - [[Pet Fundamentals]]
