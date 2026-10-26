@@ -475,7 +475,7 @@ This means the melee attack itself currently starts a new ranged swing cycle.
 
 The bug materially changes the normal cost of weaving and prevents Classic optimization from being applied directly to Forever.
 
-See [[WoW Forever Hunter Changes#-known-forever-bugs|Known Forever Bugs]].
+See [[WoW Forever Hunter Changes#known-forever-bugs|Known Forever Bugs]].
 
 ---
 
@@ -528,4 +528,4 @@ A successful weave maximizes the first while minimizing the second.
 - [[Shot Mechanics]]
 - [[Attack Formulas]]
 - [[Ranged Attack Table]]
-- [[Spell and Ability Mechanics]]
+- [[Ability Mechanics]]
