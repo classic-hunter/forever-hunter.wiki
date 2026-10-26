@@ -1,327 +1,213 @@
-# 🎯 Shot Mechanics
+# 🏹 Shot Mechanics
 
-Reference information for **Hunter ranged weapon mechanics in WoW Classic**.
+Current Hunter ranged attack timing and Auto Shot mechanics in WoW Forever.
 
----
-
-## 🏹 Auto Shot
-
-Auto Shot is the Hunter's basic ranged attack.
-
-Its timing has two distinct parts:
-
-- **Cast Time** — the brief period where you must be stationary for the shot to fire
-- **Cooldown** — the time between Auto Shots, during which you are free to move
-
-### Cast Time
-
-Auto Shot has an unhasted cast time of:
-
-`0.5 seconds`
-
-You must be stationary during this cast for the shot to fire.
-
-Ranged haste reduces this cast time.
-
-### Cooldown
-
-After Auto Shot fires, it enters a cooldown based on your ranged weapon speed and haste.
-
-During the cooldown you can:
-
-- Move
-- Reposition
-- Use instant abilities
-- Melee weave
-
-You only need to stop again when the cooldown ends and the next Auto Shot begins casting.
-
-Basic Auto Shot cycle:
-
-`Cast → Auto Shot fires → Cooldown → Cast → Auto Shot fires`
-
-Movement example:
-
-`Stop & Cast → Auto Shot → Move during Cooldown → Stop & Cast → Auto Shot`
-
-This separation between **cast time** and **cooldown** is the basis of Hunter movement and shot timing.
+This page covers the mechanics behind **Auto Shot timing, movement, haste, retry behavior, range, and interaction with cast-time shots**.
 
 ---
 
-## ✂️ Auto Shot Clipping
+## Summary
 
-**Clipping** occurs when Auto Shot is ready to cast but another action prevents or delays it.
-
-Common causes include:
-
-- Moving while Auto Shot is ready
-- Performing another action during the Auto Shot cast window
-- Being inside minimum ranged distance
-- Triggering the Auto Shot retry timer at a bad time
-
-Clipping delays the next Auto Shot and reduces overall damage.
-
-A ranged swing timer is very useful for tracking this.
+- Auto Shot has a **0.5 sec base cast time**
+- The Hunter must be stationary during the cast but can move during the weapon cooldown
+- Haste affects **Auto Shot timing and ranged cast-time abilities**
+- Failed Auto Shot attempts use an approximately **0.5 sec retry timer**
+- `UNIT_SPELLCAST_FAILED_QUIET` can be used to detect Auto Shot retry activity
+- Auto Shot can fire while casting other ranged abilities
+- Aimed Shot and Multi-Shot share a **6 sec cooldown**
+- Ranged minimum distance is measured differently from melee range
+- Automatic Auto Attack / Auto Shot switching can interfere with melee weaving
 
 ---
 
-## 🔁 Auto Shot Retry Time
+## Auto Shot Cycle
 
-Auto Shot has a hidden **0.5-second retry timer**.
+Auto Shot follows a repeating cycle:
 
-The retry timer occurs whenever the game attempts to cast Auto Shot but the cast cannot begin.
+`Cast → Fire → Weapon Cooldown → Cast`
 
-Common examples include:
+The base cast time is:
 
-- Moving while Auto Shot is ready to cast
-- Recasting Auto Shot while another spell is being cast
-- Casting another ability immediately before Auto Shot attempts to cast
-- Recasting Auto Shot at any point during its cooldown
+`0.5 sec`
 
-When this happens, Auto Shot does not continuously check every frame for the next opportunity to cast.
+The Hunter must remain stationary during the cast. Once the shot fires, the Hunter can move freely until the next cast begins.
 
-Instead, it waits:
+This means the ranged weapon speed determines both how frequently the Hunter attacks and how much time is available for movement between shots.
 
-`0.5 seconds`
-
-and then tries again.
-
-If the next attempt also fails, another 0.5-second retry begins.
-
-### Example
-
-`Auto Shot attempts to cast → Cannot cast → 0.5 sec retry → Attempts again`
-
-This continues until Auto Shot is able to cast successfully.
-
-### Resetting the Retry Timer
-
-The retry timer can be reset by manually recasting Auto Shot when you are actually able to cast it.
-
-If Auto Shot is ready and you manually recast it while:
-
-- Stationary
-- Not casting another spell
-- In valid ranged distance
-- Otherwise able to fire
-
-the Auto Shot cast can begin immediately instead of waiting for the next retry attempt.
-
-### Practical Effect
-
-A failed Auto Shot attempt can delay the next cast by up to roughly:
-
-`0.5 seconds`
-
-The retry mechanic is especially important when:
-
-- Moving
-- Stutter stepping
-- Melee weaving
-- Recasting Auto Shot manually
-- Casting abilities close to the Auto Shot cast window
-
-The ideal pattern is to make sure Auto Shot is able to begin casting when its cooldown finishes.
-
-If it misses that opportunity, you can either:
-
-- Wait for the next 0.5-second retry
-- Manually recast Auto Shot once you are able to cast it
+A slower ranged weapon generally provides a larger movement window.
 
 ---
 
-## 🚶 Movement
+## Haste
 
-Hunters must be stationary during Auto Shot's **cast time**, but are free to move during its **cooldown**.
+Ranged haste affects more than just Auto Shot.
 
-Auto Shot has a base unhasted cast time of:
-
-`0.5 seconds`
-
-Once the shot fires, you can move freely during the cooldown.
-
-If Auto Shot attempts to cast while you are moving, the cast fails and the **0.5-second retry timer** begins.
-
-Example:
-
-`Stop → Cast → Auto Shot → Move during Cooldown → Stop before next Cast → Auto Shot`
-
-Moving during the cast prevents the shot from firing.
-
-Moving during the cooldown is safe as long as Auto Shot is able to begin casting when the cooldown finishes.
-
----
-
-## 📏 Range & Dead Zone
-
-Hunter melee and ranged attacks use different distance calculations.
-
-### Melee Range
-
-Melee range is measured approximately:
-
-`Hitbox Edge → Hitbox Edge`
-
-Normal melee range is roughly:
-
-`5 yards`
-
-### Ranged Minimum Range
-
-Ranged attacks are measured approximately:
-
-`Player Hitbox Edge → Target Center`
-
-The nominal minimum ranged distance is:
-
-`8 yards`
-
-Because the target's hitbox radius is included when measuring to its center, the practical ranged minimum is farther away than 8 yards.
-
-Against a typical player-sized target with roughly a 2.8-yard hitbox radius:
-
-`8 + 2.8 ≈ 10.8 yards`
-
-This creates a practical dead zone of approximately:
-
-`5–11 yards`
-
-The exact dead zone changes based on target hitbox size.
-
-Larger targets can therefore have a larger practical dead zone.
-
----
-
-## ⚡ Ranged Attack Speed / Haste
-
-Ranged attack speed effects stack **multiplicatively**.
-
-Haste affects Auto Shot's:
-
-- Cast time
-- Cooldown
-
-Sources include:
-
-- Quivers / Ammo Pouches
-- Rapid Fire
-- Improved Aspect of the Hawk
-- Troll Berserking
-- Other ranged attack speed effects
-
-A simplified haste formula is:
-
-`Attack Time = Base Attack Time / Haste Modifier 1 / Haste Modifier 2 / ...`
-
-Example:
-
-If two separate effects provide:
-
-`15% Haste`
-
-and:
-
-`40% Haste`
-
-They are applied multiplicatively:
-
-`Base Attack Time / 1.15 / 1.40`
-
-rather than simply adding them together as 55%.
-
-More haste results in:
-
-- Faster Auto Shot casts
-- Shorter Auto Shot cooldowns
-- Smaller movement windows
-- Less room for melee weaving
-- Greater clipping risk
-
----
-
-## 🚀 Rapid Fire
-
-Rapid Fire significantly increases ranged attack speed.
-
-This reduces both:
+It reduces:
 
 - Auto Shot cast time
-- Auto Shot cooldown
+- Auto Shot weapon cooldown
+- Ranged ability cast times
 
-During Rapid Fire, Auto Shots occur much more frequently, leaving less room for:
+Examples of ranged abilities affected by haste include:
 
-- Movement
-- Repositioning
-- Melee weaving
+- Aimed Shot
+- Multi-Shot
+- Sniper Shot
 
----
+The general relationship is:
 
-## 🦅 Improved Aspect of the Hawk
+`Attack or Cast Time = Base Time / Haste`
 
-Improved Aspect of the Hawk can proc from **Auto Shot only**.
+Multiple haste effects stack multiplicatively.
 
-The proc chance depends on the number of talent points invested.
+Common Hunter haste sources include:
 
-When active, it increases ranged attack speed.
-
-The haste stacks multiplicatively with other ranged attack speed effects such as:
-
-- Quiver / Ammo Pouch haste
+- Quiver or Ammo Pouch haste
 - Rapid Fire
+- Deadly Aspects
 - Berserking
-- Other haste effects
 
-> **TODO:** Add exact proc chance by talent rank, haste amount, and duration.
+Because both portions of the Auto Shot cycle are hasted, ranged haste reduces the complete firing cycle rather than only the visible cast.
 
----
-
-## 🕒 Weapon Speed
-
-Weapon speed affects both Auto Shot damage and timing.
-
-Slower ranged weapons provide longer Auto Shot cooldowns.
-
-This gives more room for:
-
-- Movement
-- Repositioning
-- Melee weaving
-
-Faster weapons provide more frequent Auto Shots but leave smaller windows between casts.
-
-Weapon speed therefore affects:
-
-- Auto Shot timing
-- Clipping
-- Movement windows
-- Melee weaving
-- Damage calculations
-
-See [[Attack Formulas]] for ranged damage formulas.
+Rapid Fire also increases **melee attack speed** in Forever.
 
 ---
 
-## 📋 Quick Reference
+## Auto Shot Interactions
 
-| Mechanic | Behavior |
-|---|---|
-| **Auto Shot Cast Time** | 0.5 sec unhasted; you must be stationary |
-| **Auto Shot Cooldown** | Based on weapon speed and haste; you can move freely |
-| **Movement** | Allowed during cooldown, not during cast |
-| **Clipping** | Delaying the next Auto Shot cast/fire |
-| **Retry Time** | Failed Auto Shot casts retry every 0.5 sec |
-| **Manual Recast** | Recasting Auto Shot while able to cast can reset the retry timer |
-| **Minimum Ranged Range** | 8 yd measured toward target center |
-| **Practical Dead Zone** | Approximately 5–11 yd vs normal-sized targets |
-| **Haste** | Stacks multiplicatively |
-| **Rapid Fire** | Speeds both Auto Shot cast time and cooldown |
-| **Improved Aspect of the Hawk** | Procs from Auto Shot only and stacks with other haste |
-| **Weapon Speed** | Determines Auto Shot spacing and available movement windows |
+Auto Shot has several behaviors that are important when evaluating shot timing.
+
+### Retry Timer
+
+Auto Shot uses a hidden retry timer when an attempt to begin the next cast fails.
+
+The retry interval is approximately:
+
+`0.5 sec`
+
+The client exposes this behavior through:
+
+`UNIT_SPELLCAST_FAILED_QUIET`
+
+This event can fire when Auto Shot attempts to begin but is unable to do so, and can therefore be used by addons to identify retry activity.
+
+A retry can be triggered **before the ranged weapon cooldown has finished**. This means the retry timer and weapon cooldown can overlap.
+
+Conceptually, the cycle can look like:
+
+`Weapon Cooldown → Retry → Auto Shot Cast`
+
+but the retry does not always add additional time.
+
+If the retry finishes **before** the weapon cooldown ends, the weapon cooldown remains the limiting factor and the shot is not delayed.
+
+If the retry extends **past** the end of the weapon cooldown, the Hunter must wait for the retry before the `0.5 sec` Auto Shot cast can begin.
+
+For example, with a `2.9 sec` weapon:
+
+- Auto Shot cast: `0.5 sec`
+- Weapon cooldown: `2.4 sec`
+- A retry triggered with `0.5 sec` remaining on the cooldown can overlap that remaining cooldown
+- Only the portion of the retry extending beyond the cooldown produces an actual delay
+
+Once the Auto Shot cast successfully begins, the retry state is cleared.
+
+Retry events appear to occur frequently from normal ability usage and do not always result in a visible delay.
+
+*Sixx's Notes: `UNIT_SPELLCAST_FAILED_QUIET` firing does not by itself mean the next Auto Shot was delayed. The retry has to extend beyond the remaining weapon cooldown before it affects the shot.*
+
+*Sixx's Notes: Manually activating Auto Shot again while the Hunter is able to fire can sometimes avoid waiting for the next retry.*
+
+*Sixx's Notes: With automatic Auto Attack / Auto Shot switching disabled, using abilities during the Auto Shot cooldown appears to generate retry events more frequently. This may be a bug.*
+
+### Casting Other Abilities
+
+Auto Shot can continue firing while casting **Aimed Shot, Multi-Shot, Sniper Shot, and other compatible cast-time ranged abilities**.
+
+### Automatic Auto Attack / Auto Shot Switching
+
+WoW Forever includes a Combat setting that automatically switches between **Auto Attack** and **Auto Shot** when moving between melee and ranged distance.
+
+*Sixx's Notes: For melee weaving, this setting should generally be disabled. When enabled, entering melee range can delay the next melee swing, while returning to ranged distance can delay the next Auto Shot.*
 
 ---
 
-## 🔍 To Verify / Expand
+## Aimed Shot and Multi-Shot
 
-- Improved Aspect of the Hawk proc chance by rank
-- Improved Aspect of the Hawk haste amount and duration
-- Additional hitbox behavior for very large targets
+Aimed Shot and Multi-Shot share the same **6 sec cooldown**.
+
+Their casts are affected by ranged haste:
+
+`Aimed Shot Cast = 2.0 / Haste`
+
+`Multi-Shot Cast = 0.5 / Haste`
+
+Because Auto Shot continues during these casts, they operate within the existing ranged swing cycle rather than pausing it.
+
+See [[Attack Formulas]] for their damage calculations.
+
+---
+
+## Movement
+
+The Hunter only needs to remain stationary during the Auto Shot cast.
+
+Movement is allowed throughout the weapon cooldown.
+
+This allows Hunters to:
+
+- reposition between shots
+- kite while maintaining ranged attacks
+- move into melee range during the cooldown
+- return to ranged distance before the next Auto Shot
+
+This movement window is the basis of [[Melee Weaving]].
+
+---
+
+## Ranged Minimum Distance
+
+Ranged and melee distance are measured differently.
+
+Melee range is approximately measured:
+
+`Hunter hitbox edge → Target hitbox edge`
+
+Ranged minimum distance is approximately measured:
+
+`Hunter hitbox edge → Target center`
+
+The nominal ranged minimum is approximately:
+
+`8 yd`
+
+Against a normal player-sized target, this produces a practical ranged minimum of roughly:
+
+`10.8 yd`
+
+Combined with normal melee range, this creates the traditional Hunter dead zone of approximately:
+
+`5–11 yd`
+
+Target hitbox size affects the practical range boundary.
+
+---
+
+## Known Issues
+
+Several current Forever bugs can affect observed shot timing:
+
+- Melee swings can reset the ranged swing timer
+- Automatic Auto Attack / Auto Shot switching can introduce delays when changing ranges
+- Ability use appears capable of producing additional Auto Shot retry behavior
+
+See [[WoW Forever Hunter Changes#-known-forever-bugs|Known Forever Bugs]].
+
+---
+
+## Related Pages
+
+- [[Ranged Attack Table]]
+- [[Attack Formulas]]
+- [[Melee Weaving]]
+- [[Spell and Ability Mechanics]]
