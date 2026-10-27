@@ -8,8 +8,8 @@ The focus is on how Hunter mechanics actually work, including details that are n
 
 ---
 
-## Forever Beta Changes
-[[Forever Beta Changes]]
+## Forever Hunter Changes
+[[Forever Hunter Patch Notes]]
 
 ## 📚 Hunter Mechanics
 
