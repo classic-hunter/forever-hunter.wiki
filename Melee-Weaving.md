@@ -28,7 +28,7 @@ Hunter melee weapons can carry considerably more **damage per hit** than ranged 
 
 For any weapon:
 
-`Average Weapon Damage ≈ Weapon DPS × Weapon Speed`
+> Average Weapon Damage ≈ Weapon DPS × Weapon Speed
 
 This means both weapon DPS and weapon speed affect the amount of damage packed into each individual attack.
 
@@ -37,33 +37,33 @@ This means both weapon DPS and weapon speed affect the amount of damage packed i
 Using Rhok'delar as a familiar ranged example:
 
 **Rhok'delar**
-- `89–166` weapon damage
-- `2.90` speed
-- `43.97 DPS`
+- 89–166 weapon damage
+- 2.90 speed
+- ~43.97 DPS
 
-With WoW Forever's `22 DPS` epic ammunition:
+With WoW Forever's 22 DPS epic ammunition:
 
-`43.97 + 22 = 65.97 effective ranged DPS`
+> 43.97 + 22 = 65.97 effective ranged DPS
 
 Average weapon damage:
 
-`(89 + 166) / 2 = 127.5`
+> (89 + 166) / 2 = 127.5
 
 Ammo contribution per shot:
 
-`22 × 2.90 = 63.8`
+> 22 × 2.90 = 63.8
 
 Total before Ranged Attack Power:
 
-`127.5 + 63.8 = 191.3 average ranged damage`
+> 127.5 + 63.8 = 191.3 average ranged damage
 
-For comparison, a `3.80` speed melee weapon with approximately `77.4 DPS` deals:
+For comparison, a 3.80 speed melee weapon with approximately 77.4 DPS deals:
 
-`77.4 × 3.80 = ~294 average weapon damage`
+> 77.4 × 3.80 = ~294 average weapon damage
 
-That gives:
+Comparison:
 
-`294 / 191.3 = ~1.54`
+> 294 / 191.3 = ~1.54
 
 or approximately **54% more raw damage per melee weapon event**.
 
@@ -77,19 +77,19 @@ Even if a ranged and melee weapon had the **same DPS**, the slower weapon would 
 
 At equal DPS:
 
-`3.8 / 3.2 = 1.1875`
+> 3.8 / 3.2 = 1.1875
 
-A `3.8` speed weapon therefore has approximately:
+A 3.8 speed weapon therefore has approximately:
 
 **18.75% more weapon damage per hit**
 
-than a `3.2` speed weapon of identical DPS.
+than a 3.2 speed weapon of identical DPS.
 
-Compared with Rhok'delar's `2.90` speed:
+Compared with Rhok'delar's 2.90 speed:
 
-`3.8 / 2.9 = ~1.31`
+> 3.8 / 2.9 = ~1.31
 
-At identical DPS, the `3.8` speed weapon would still carry about:
+At identical DPS, the 3.8 speed weapon would still carry about:
 
 **31% more weapon damage per hit**.
 
@@ -111,17 +111,17 @@ Potential sources include:
 
 A simplified representation is:
 
-`Weave Damage = Raptor + Mongoose + Strider + White Swing + Expected Windfury`
+> Weave Damage = Raptor + Mongoose + Strider + White Swing + Expected Windfury
 
 Only abilities actually available during that particular weave are included.
 
 The important comparison is not simply:
 
-`Melee Hit vs. Auto Shot`
+> Melee Hit vs. Auto Shot
 
 but:
 
-`Melee Damage Added - Ranged Damage Lost`
+> Melee Damage Added - Ranged Damage Lost
 
 A clean weave can add several melee damage events while causing relatively little ranged delay.
 
@@ -142,7 +142,7 @@ When Windfury triggers, the extra attack occurs immediately rather than waiting 
 
 Expected Windfury value can be represented as:
 
-`Expected Windfury Damage = Proc Chance × Windfury Attack Damage`
+> Expected Windfury Damage = Proc Chance × Windfury Attack Damage
 
 Across repeated melee windows, Windfury becomes part of the expected value of weaving rather than something that can simply be ignored as occasional bonus damage.
 
@@ -166,13 +166,11 @@ A complete weave involves:
 
 A useful approximation is:
 
-`Weave Time = Travel Time + Reaction Time + Ability / Swing Delays`
+> Weave Time = Travel Time + Reaction Time + Ability / Swing Delays
 
 ---
 
 ![Anatomy of a Melee Weave](https://raw.githubusercontent.com/classic-hunter/forever-hunter/master/anatomy%20of%20weave.png)
-
-> Anatomy of a Melee Weave — top-down range diagram showing melee range, dead zone, ranged boundary, movement distance, reaction points, and example weave timing.
 
 ---
 
@@ -180,51 +178,51 @@ A useful approximation is:
 
 The practical ranged boundary is approximately:
 
-`10.67 yd`
+> 10.67 yd
 
 Effective melee range is approximately:
 
-`4.0 yd`
+> 4.0 yd
 
 The Hunter therefore travels approximately:
 
-`10.67 - 4.0 = 6.67 yd`
+> 10.67 - 4.0 = 6.67 yd
 
 through the dead zone in each direction.
 
 Base player run speed is approximately:
 
-`7 yd/sec`
+> 7 yd/sec
 
 #### Base Movement Speed
 
 One-way travel:
 
-`6.67 / 7 = ~0.95 sec`
+> 6.67 / 7 = ~0.95 sec
 
 Full in-and-out travel:
 
-`~1.90 sec`
+> ~1.90 sec
 
 #### 130% Movement Speed
 
 Movement speed:
 
-`7 × 1.30 = 9.1 yd/sec`
+> 7 × 1.30 = 9.1 yd/sec
 
 One-way travel:
 
-`6.67 / 9.1 = ~0.73 sec`
+> 6.67 / 9.1 = ~0.73 sec
 
 Full in-and-out travel:
 
-`~1.47 sec`
+> ~1.47 sec
 
 #### General Formula
 
-`One-Way Travel = 6.67 / (7 × MovementSpeedMod)`
+> One-Way Travel = 6.67 / (7 × MovementSpeedMod)
 
-`Total Travel = 13.34 / (7 × MovementSpeedMod)`
+> Total Travel = 13.34 / (7 × MovementSpeedMod)
 
 ---
 
@@ -239,23 +237,23 @@ There are roughly four major reaction points during a weave:
 
 Even very strong weaves generally accumulate approximately:
 
-`0.6–0.7 sec`
+> 0.6–0.7 sec
 
 of combined reaction delay across these four transitions.
 
 At base movement speed:
 
-`~1.90 sec travel + ~0.6–0.7 sec reaction`
+> ~1.90 sec travel + ~0.6–0.7 sec reaction
 
 produces a practical lower range of approximately:
 
-`~2.5–2.6 sec`
+> ~2.5–2.6 sec
 
 A **~2.6 sec weave at base movement speed is very fast**.
 
 For an average player, a clean weave around:
 
-`~2.8–3.0 sec`
+> ~2.8–3.0 sec
 
 is a more realistic expectation.
 
@@ -273,15 +271,15 @@ Movement speed directly reduces the travel portion of the weave.
 
 At base speed:
 
-`~1.90 sec travel`
+> ~1.90 sec travel
 
-At `130%` movement speed:
+At 130% movement speed:
 
-`~1.47 sec travel`
+> ~1.47 sec travel
 
 Difference:
 
-`~0.43 sec`
+> ~0.43 sec
 
 Movement speed does not remove:
 
@@ -302,17 +300,17 @@ Most instant Hunter abilities use the **1.5 sec Global Cooldown**.
 
 Consider:
 
-`Ranged Instant → Move In → Melee Instant`
+> Ranged Instant → Move In → Melee Instant
 
 If the ranged ability starts a GCD immediately before the Hunter moves into melee, reaching melee range before that GCD expires does not allow the melee ability to be used sooner.
 
 For example:
 
-`1.0 sec movement + 0.5 sec waiting for GCD`
+> 1.0 sec movement + 0.5 sec waiting for GCD
 
 provides little rotational advantage over taking approximately:
 
-`1.5 sec`
+> 1.5 sec
 
 to reach melee range.
 
@@ -334,23 +332,23 @@ The examples below use a **15-second reference window**. They are not intended t
 
 Assumptions:
 
-- `1.5 sec` Global Cooldown
-- approximately `15%` ranged haste
-- Aimed Shot treated as approximately `1.5 sec`
-- Sniper Shot treated as approximately `3.5 sec`
-- Serpent Sting once every `15 sec`
-- Arcane Shot / Summon Hawk every `6 sec`
-- Multi-Shot / Aimed Shot every `6 sec`
-- Sniper Shot every `15 sec`
-- Mongoose Bite every `5 sec`
-- Strider Kick every `8 sec`
+- 1.5 sec Global Cooldown
+- approximately 15% ranged haste
+- Aimed Shot treated as approximately 1.5 sec
+- Sniper Shot treated as approximately 3.5 sec
+- Serpent Sting once every 15 sec
+- Arcane Shot / Summon Hawk every 6 sec
+- Multi-Shot / Aimed Shot every 6 sec
+- Sniper Shot every 15 sec
+- Mongoose Bite every 5 sec
+- Strider Kick every 8 sec
 
 | Rotation Example | Occupied Time | Utilization | Rotational Space |
 |---|---:|---:|---:|
-| BM ranged baseline | `~9.0 sec` | `60%` | **~6.0 sec free** |
-| MM + Sniper Shot | `~12.5 sec` | `83%` | **~2.5 sec free** |
-| MM / SV + Sniper + Strider Kick | `~15.3 sec` | `102%` | **~0.3 sec over** |
-| SV + Mongoose Bite + Strider Kick | `~16.3 sec` | `109%` | **~1.3 sec over** |
+| BM ranged baseline | ~9.0 sec | 60% | **~6.0 sec free** |
+| MM + Sniper Shot | ~12.5 sec | 83% | **~2.5 sec free** |
+| MM / SV + Sniper + Strider Kick | ~15.3 sec | 102% | **~0.3 sec over** |
+| SV + Mongoose Bite + Strider Kick | ~16.3 sec | 109% | **~1.3 sec over** |
 
 The important takeaway is not that every ability must be used exactly on cooldown.
 
@@ -416,9 +414,9 @@ This gives Strider Kick value both as:
 
 ### Wing Clip
 
-Wing Clip can also trigger **Windfury**.
+Wing Clip can also trigger **Windfury** and other applicable melee on-hit effects.
 
-Its direct damage is not the main reason to use it offensively, but it provides another possible Windfury trigger during a melee window.
+Its direct damage is not the main reason to use it offensively, but it provides another possible proc opportunity during a melee window.
 
 ---
 
@@ -428,7 +426,7 @@ Raptor Strike does not need to be available for a melee window to have value.
 
 A ready normal melee swing can also be woven:
 
-`Auto Shot → Move In → White Swing → Move Out → Auto Shot`
+> Auto Shot → Move In → White Swing → Move Out → Auto Shot
 
 White melee attacks can:
 
@@ -475,7 +473,7 @@ This means the melee attack itself currently starts a new ranged swing cycle.
 
 The bug materially changes the normal cost of weaving and prevents Classic optimization from being applied directly to Forever.
 
-See [[WoW Forever Hunter Changes#known-forever-bugs|Known Forever Bugs]].
+See [[WoW Forever Hunter Changes#-known-forever-bugs|Known Forever Bugs]].
 
 ---
 
@@ -517,7 +515,7 @@ Important timing points include:
 
 The final comparison is:
 
-`Melee Damage Added vs. Ranged Damage Lost`
+> Melee Damage Added vs. Ranged Damage Lost
 
 A successful weave maximizes the first while minimizing the second.
 
