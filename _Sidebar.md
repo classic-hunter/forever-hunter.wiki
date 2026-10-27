@@ -1,7 +1,7 @@
 # 🏹 Classic Hunter Wiki
 
 - [[Home]]
-- [[Forever Beta Changes]]
+- [[Forever Hunter Patch Notes]]
 
 ## Hunter Mechanics
 - [[Ranged Attack Table]]
