@@ -24,11 +24,11 @@ This page covers the mechanics behind **Auto Shot timing, movement, haste, retry
 
 Auto Shot follows a repeating cycle:
 
-`Cast → Fire → Weapon Cooldown → Cast`
+> Cast → Fire → Weapon Cooldown → Cast
 
 The base cast time is:
 
-`0.5 sec`
+> 0.5 sec
 
 The Hunter must remain stationary during the cast. Once the shot fires, the Hunter can move freely until the next cast begins.
 
@@ -56,7 +56,7 @@ Examples of ranged abilities affected by haste include:
 
 The general relationship is:
 
-`Attack or Cast Time = Base Time / Haste`
+> Attack or Cast Time = Base Time / Haste
 
 Multiple haste effects stack multiplicatively.
 
@@ -79,11 +79,7 @@ Auto Shot has several behaviors that are important when evaluating shot timing.
 
 ### Retry Timer
 
-Auto Shot uses a hidden retry timer when an attempt to begin the next cast fails.
-
-The retry interval is approximately:
-
-`0.5 sec`
+Auto Shot uses a hidden retry timer when an attempt to begin the next cast fails. The retry interval is approximately 0.5 sec.
 
 The client exposes this behavior through:
 
@@ -95,7 +91,7 @@ A retry can be triggered **before the ranged weapon cooldown has finished**. Thi
 
 Conceptually, the cycle can look like:
 
-`Weapon Cooldown → Retry → Auto Shot Cast`
+> Weapon Cooldown → Retry → Auto Shot Cast
 
 but the retry does not always add additional time.
 
@@ -138,9 +134,9 @@ Aimed Shot and Multi-Shot share the same **6 sec cooldown**.
 
 Their casts are affected by ranged haste:
 
-`Aimed Shot Cast = 2.0 / Haste`
+> Aimed Shot Cast = 2.0 / Haste
 
-`Multi-Shot Cast = 0.5 / Haste`
+> Multi-Shot Cast = 0.5 / Haste
 
 Because Auto Shot continues during these casts, they operate within the existing ranged swing cycle rather than pausing it.
 
@@ -171,23 +167,23 @@ Ranged and melee distance are measured differently.
 
 Melee range is approximately measured:
 
-`Hunter hitbox edge → Target hitbox edge`
+> Hunter hitbox edge → Target hitbox edge
 
 Ranged minimum distance is approximately measured:
 
-`Hunter hitbox edge → Target center`
+> Hunter hitbox edge → Target center
 
 The nominal ranged minimum is approximately:
 
-`8 yd`
+> 8 yd
 
 Against a normal player-sized target, this produces a practical ranged minimum of roughly:
 
-`10.8 yd`
+> 10.8 yd
 
 Combined with normal melee range, this creates the traditional Hunter dead zone of approximately:
 
-`5–11 yd`
+> 5–11 yd
 
 Target hitbox size affects the practical range boundary.
 
@@ -201,7 +197,7 @@ Several current Forever bugs can affect observed shot timing:
 - Automatic Auto Attack / Auto Shot switching can introduce delays when changing ranges
 - Ability use appears capable of producing additional Auto Shot retry behavior
 
-See [[WoW Forever Hunter Changes#-known-forever-bugs|Known Forever Bugs]].
+See [WoW Forever Hunter Changes#Known Forever Bugs](https://github.com/classic-hunter/forever-hunter/wiki/Forever-Hunter-Patch-Notes#-known-forever-bugs).
 
 ---
 
@@ -210,4 +206,4 @@ See [[WoW Forever Hunter Changes#-known-forever-bugs|Known Forever Bugs]].
 - [[Ranged Attack Table]]
 - [[Attack Formulas]]
 - [[Melee Weaving]]
-- [[Spell and Ability Mechanics]]
+- [[Ability Mechanics]]
