@@ -34,7 +34,7 @@ Hunter attacks generally use one of three structures:
 
 A simplified damage pipeline is:
 
-`Base Damage → Attack Power Contribution → Damage Modifiers → Crit → Target Mitigation`
+> Base Damage → Attack Power Contribution → Damage Modifiers → Crit → Target Mitigation
 
 Current working assumptions:
 
@@ -51,19 +51,19 @@ Both stacking rules still require controlled verification.
 
 A normal ranged weapon attack consists of:
 
-`Weapon Damage + Ammo Damage + RAP Contribution + Scope`
+> Weapon Damage + Ammo Damage + RAP Contribution + Scope
 
 Where:
 
-`Ammo Damage = Ammo DPS × Weapon Speed`
+> Ammo Damage = Ammo DPS × Weapon Speed
 
 and:
 
-`RAP Contribution = RAP / 14 × Weapon Speed`
+> RAP Contribution = RAP / 14 × Weapon Speed
 
 Therefore:
 
-`Auto Shot = Weapon Damage + (Ammo DPS × Weapon Speed) + (RAP / 14 × Weapon Speed) + Scope`
+> Auto Shot = Weapon Damage + (Ammo DPS × Weapon Speed) + (RAP / 14 × Weapon Speed) + Scope
 
 Auto Shot uses the ranged weapon's **actual base speed** for its RAP contribution.
 
@@ -78,15 +78,15 @@ For a `2.90` speed weapon with:
 
 Ammo contribution:
 
-`22 × 2.90 = 63.8`
+> 22 × 2.90 = 63.8
 
 RAP contribution:
 
-`1000 / 14 × 2.90 = 207.1`
+> 1000 / 14 × 2.90 = 207.1
 
 Average raw Auto Shot:
 
-`127.5 + 63.8 + 207.1 = 398.4`
+> 127.5 + 63.8 + 207.1 = 398.4
 
 This is the raw damage packet before Crit, damage modifiers, and target mitigation.
 
@@ -98,7 +98,7 @@ Some ranged abilities use **normalized Attack Power scaling** rather than the we
 
 Hunter ranged normalization uses:
 
-`2.8`
+> 2.8
 
 Only the RAP contribution is normalized.
 
@@ -108,13 +108,13 @@ The weapon's own damage roll and ammunition contribution still come from the equ
 
 ## Aimed Shot
 
-`Aimed Shot = Weapon Damage + Ammo Damage + Scope + (RAP / 14 × 2.8) + Aimed Bonus`
+> Aimed Shot = Weapon Damage + Ammo Damage + Scope + (RAP / 14 × 2.8) + Aimed Bonus
 
 Compare:
 
-`Auto Shot RAP = RAP / 14 × Weapon Speed`
+> Auto Shot RAP = RAP / 14 × Weapon Speed
 
-`Aimed Shot RAP = RAP / 14 × 2.8`
+> Aimed Shot RAP = RAP / 14 × 2.8
 
 A weapon slower than `2.8` therefore receives less RAP contribution on Aimed Shot than it would from an actual-speed attack.
 
@@ -124,7 +124,7 @@ A faster weapon receives more.
 
 ## Multi-Shot
 
-`Multi-Shot = Weapon Damage + Ammo Damage + Scope + (RAP / 14 × 2.8) + Multi Bonus`
+> Multi-Shot = Weapon Damage + Ammo Damage + Scope + (RAP / 14 × 2.8) + Multi Bonus
 
 Multi-Shot uses the same normalized RAP structure as Aimed Shot.
 
@@ -147,7 +147,7 @@ Current unknowns include:
 
 Until controlled testing establishes the formula:
 
-`Sniper Shot = Unverified Ranged Weapon Formula`
+> Sniper Shot = Unverified Ranged Weapon Formula
 
 Sniper Shot should not simply be assumed to use the Aimed Shot formula.
 
@@ -157,11 +157,11 @@ Sniper Shot should not simply be assumed to use the Aimed Shot formula.
 
 Scatter Shot uses half of a normal ranged weapon attack:
 
-`Scatter Shot = Auto Shot Raw Damage × 0.50`
+> Scatter Shot = Auto Shot Raw Damage × 0.50
 
 Expanded:
 
-`Scatter Shot = [Weapon Damage + Ammo Damage + (RAP / 14 × Weapon Speed) + Scope] × 0.50`
+> Scatter Shot = [Weapon Damage + Ammo Damage + (RAP / 14 × Weapon Speed) + Scope] × 0.50
 
 Unlike Aimed Shot and Multi-Shot, Scatter Shot uses the weapon's **actual speed** for RAP contribution.
 
@@ -173,11 +173,11 @@ Unlike Aimed Shot and Multi-Shot, Scatter Shot uses the weapon's **actual speed*
 
 Arcane Shot scales directly from Ranged Attack Power:
 
-`Arcane Shot = Base Damage + (RAP × 0.10)`
+> Arcane Shot = Base Damage + (RAP × 0.10)
 
 Therefore:
 
-`100 RAP = 10 additional damage`
+> 100 RAP = 10 additional damage
 
 Arcane Shot does not depend on ranged weapon damage or weapon speed.
 
@@ -187,21 +187,21 @@ Arcane Shot does not depend on ranged weapon damage or weapon speed.
 
 Serpent Sting gains:
 
-`15% RAP`
+> 15% RAP
 
 over its full duration.
 
 With five ticks:
 
-`Total Damage = Base Damage + (RAP × 0.15)`
+> Total Damage = Base Damage + (RAP × 0.15)
 
 and:
 
-`Damage per Tick = Base Tick + (RAP × 0.03)`
+> Damage per Tick = Base Tick + (RAP × 0.03)
 
 Each tick therefore receives:
 
-`3% RAP`
+> 3% RAP
 
 Serpent Sting ticks can critically strike using the Hunter's **ranged Crit chance**.
 
@@ -222,9 +222,9 @@ Testing has shown that these should be treated separately, but their exact formu
 
 Until further testing:
 
-`Initial Hawk Damage = Base Damage + Unverified Scaling`
+> Initial Hawk Damage = Base Damage + Unverified Scaling
 
-`Hawk Attack Damage = Base Damage + Unverified Scaling`
+> Hawk Attack Damage = Base Damage + Unverified Scaling
 
 Still requiring verification:
 
@@ -242,21 +242,21 @@ Still requiring verification:
 
 Immolation Trap gains:
 
-`10% Attack Power`
+> 10% Attack Power
 
 over its full duration.
 
 With five ticks:
 
-`Total Damage = Base Damage + (AP × 0.10)`
+> Total Damage = Base Damage + (AP × 0.10)
 
 and:
 
-`Damage per Tick = Base Tick + (AP × 0.02)`
+> Damage per Tick = Base Tick + (AP × 0.02)
 
 Each tick therefore receives:
 
-`2% AP`
+> 2% AP
 
 ---
 
@@ -268,7 +268,7 @@ The exact coefficient has **not yet been verified**.
 
 Until confirmed:
 
-`Explosive Trap = Base Damage + Unverified AP Contribution`
+> Explosive Trap = Base Damage + Unverified AP Contribution
 
 ---
 
@@ -280,7 +280,7 @@ The exact coefficient has **not yet been verified**.
 
 Until confirmed:
 
-`Volley = Base Damage + Unverified AP Contribution`
+> Volley = Base Damage + Unverified AP Contribution
 
 ---
 
@@ -290,7 +290,7 @@ Until confirmed:
 
 A normal Main Hand swing uses:
 
-`Main-Hand Damage = Weapon Damage + (MAP / 14 × Weapon Speed)`
+> Main-Hand Damage = Weapon Damage + (MAP / 14 × Weapon Speed)
 
 This uses the weapon's actual speed.
 
@@ -300,7 +300,7 @@ This uses the weapon's actual speed.
 
 Before additional Off Hand modifiers:
 
-`Off-Hand Damage = [Weapon Damage + (MAP / 14 × Weapon Speed)] × 0.50`
+> Off-Hand Damage = [Weapon Damage + (MAP / 14 × Weapon Speed)] × 0.50
 
 Predator's Edge can further modify the resulting Off Hand damage.
 
@@ -310,17 +310,17 @@ Predator's Edge can further modify the resulting Off Hand damage.
 
 At equal weapon DPS:
 
-`Average Weapon Damage ≈ Weapon DPS × Weapon Speed`
+> Average Weapon Damage ≈ Weapon DPS × Weapon Speed
 
 For example:
 
-`3.8 / 3.2 = 1.1875`
+> 3.8 / 3.2 = 1.1875
 
 At identical DPS, a `3.8` speed weapon therefore carries approximately:
 
-`18.75%`
+> 18.75% more damage per weapon event
 
-more damage per weapon event than a `3.2` speed weapon.
+than a `3.2` speed weapon.
 
 This is especially important for weapon-based melee abilities and [[Melee Weaving]].
 
@@ -330,7 +330,7 @@ This is especially important for weapon-based melee abilities and [[Melee Weavin
 
 Raptor Strike modifies the next Main Hand attack.
 
-`Raptor Strike = Weapon Damage + (MAP / 14 × Weapon Speed) + Raptor Bonus`
+> Raptor Strike = Weapon Damage + (MAP / 14 × Weapon Speed) + Raptor Bonus
 
 Raptor Strike uses actual weapon speed.
 
@@ -342,7 +342,7 @@ Because it is a melee ability rather than a white melee swing, it can benefit fr
 
 Mongoose Bite uses:
 
-`Mongoose Bite = Weapon Damage + (MAP / 14 × Weapon Speed) + Mongoose Bonus`
+> Mongoose Bite = Weapon Damage + (MAP / 14 × Weapon Speed) + Mongoose Bonus
 
 It therefore scales with:
 
@@ -358,11 +358,11 @@ It therefore scales with:
 
 Strider Kick deals:
 
-`100% Melee Weapon Damage`
+> 100% Melee Weapon Damage
 
 Therefore:
 
-`Strider Kick = Weapon Damage + (MAP / 14 × Weapon Speed)`
+> Strider Kick = Weapon Damage + (MAP / 14 × Weapon Speed)
 
 It can also receive applicable melee damage and melee-ability critical-damage modifiers.
 
@@ -372,7 +372,7 @@ It can also receive applicable melee damage and melee-ability critical-damage mo
 
 A Windfury proc performs an additional Main Hand weapon attack with Windfury's bonus Attack Power applied to that attack.
 
-`Windfury Attack = Weapon Damage + [(MAP + Windfury AP) / 14 × Weapon Speed]`
+> Windfury Attack = Weapon Damage + [(MAP + Windfury AP) / 14 × Weapon Speed]
 
 Because another full weapon-damage event is performed, slower weapons gain substantial damage per Windfury proc.
 
@@ -386,7 +386,7 @@ The following effects directly modify damage rather than changing AP, Crit chanc
 
 Direct damage modifiers are currently assumed to stack **multiplicatively**.
 
-`Final Damage = Raw Damage × Modifier A × Modifier B × Modifier C`
+> Final Damage = Raw Damage × Modifier A × Modifier B × Modifier C
 
 | Source | Modifier | Applies To |
 |---|---:|---|
@@ -403,7 +403,7 @@ Direct damage modifiers are currently assumed to stack **multiplicatively**.
 
 Example:
 
-`Raw Damage × 1.05 × 1.02 × 1.05`
+> Raw Damage × 1.05 × 1.02 × 1.05
 
 is currently preferred over treating those same modifiers as one additive `+12%` modifier.
 
@@ -415,7 +415,7 @@ is currently preferred over treating those same modifiers as one additive `+12%`
 
 A normal physical critical strike begins from a:
 
-`2.00×`
+> 2.00×
 
 damage multiplier.
 
@@ -432,11 +432,11 @@ Critical-damage bonuses are currently assumed to add directly to the Crit multip
 
 Examples:
 
-`Mortal Shots = 2.00 + 0.30 = 2.30×`
+> Mortal Shots = 2.00 + 0.30 = 2.30×
 
-`Dwarf + Mortal Shots = 2.00 + 0.30 + 0.02 = 2.32×`
+> Dwarf + Mortal Shots = 2.00 + 0.30 + 0.02 = 2.32×
 
-`Tauren + Predator's Edge = 2.00 + 0.30 + 0.02 = 2.32×`
+> Tauren + Predator's Edge = 2.00 + 0.30 + 0.02 = 2.32×
 
 White melee attacks do **not** receive the Predator's Edge critical-damage bonus.
 
@@ -452,7 +452,7 @@ Physical attacks are reduced by armor after the attack's damage packet has been 
 
 Conceptually:
 
-`Observed Physical Damage = Raw Physical Damage × Armor Multiplier`
+> Observed Physical Damage = Raw Physical Damage × Armor Multiplier
 
 Armor does not change:
 
