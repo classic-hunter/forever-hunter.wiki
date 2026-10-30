@@ -18,7 +18,7 @@ Attack-table behavior such as Hit, Crit suppression, and Weapon Skill against hi
 | 1 Strength | +1 MAP |
 | 14 RAP | +1 ranged DPS |
 | 14 MAP | +1 melee DPS |
-| 1 Intellect | +15 Mana |
+| 1 Intellect | +15 Mana and Spell Crit |
 | 1 Stamina | ~10 Health at high level |
 | Spirit | Health and Mana regeneration |
 | Hit | Reduces Miss chance |
