@@ -1,220 +1,89 @@
-# 🐺 Pet Fundamentals
+# 🗯️ Growl and Threat
 
-Reference information for **Hunter pet behavior, progression, and combat mechanics in WoW Classic**.
+Growl generates threat on the target without dealing damage.
 
----
+Conceptually:
 
-## 😊 Happiness
+> Existing Pet Threat + Growl Threat
 
-Pet happiness affects pet damage.
-
-| Happiness | Damage Modifier |
-|---|---:|
-| **Unhappy** | 75% |
-| **Content** | 100% |
-| **Happy** | 125% |
-
-Each happiness level is approximately:
-
-`350 Happiness`
-
-At Loyalty Rank 6, happiness decays at approximately:
-
-`0.7 Happiness every ~6 seconds`
-
-This works out to roughly:
-
-`~40 minutes per happiness level`
+Normal damage generally produces threat approximately in proportion to damage dealt, while Growl adds a separate threat amount directly to the pet.
 
 ---
 
-## 🍖 Feeding & Happiness
+## Growl Threat Values
 
-Feeding your pet increases happiness.
+Classic Growl uses fixed threat values by rank.
 
-Appropriately leveled food gives the full happiness value.
+The current Forever implementation appears to generate more threat than the Classic values would predict, and **may be approximately doubled**, but this has not yet been verified cleanly.
 
-Lower-level food gives approximately:
+Until controlled testing is complete, Growl should be treated as:
 
-`50% Happiness`
+> Growl Threat = Unverified Flat Threat
 
----
+Rather than assuming the Classic values are still exact.
 
-## ❤️ Loyalty
+### Testing Needed
 
-Hunter pets have **6 loyalty ranks**.
+To verify Growl threat:
 
-| Rank | Loyalty | XP Required | Minimum Time |
-|---|---|---:|---:|
-| 1 | Rebellious | — | — |
-| 2 | Unruly | 5% of Hunter XP required for current level | 0 min |
-| 3 | Submissive | 5% | 30 min |
-| 4 | Dependable | 5% | 45 min |
-| 5 | Faithful | 5% | 60 min |
-| 6 | Best Friend | 5% | 90 min |
+1. establish the pet's threat before Growl
+2. cast Growl without additional pet damage
+3. compare when the target changes targets
+4. repeat against a known competing threat value
+5. test multiple Growl ranks if possible
 
-Both the XP requirement and minimum time requirement must be met before gaining the next loyalty rank.
+If Growl consistently requires approximately twice the expected competing threat to be overcome, that would support the doubled-threat hypothesis.
 
----
-
-## 🎓 Training Points
-
-Training Points are used to teach pet abilities and passive upgrades.
-
-Formula:
-
-`Pet Level × (Loyalty Level - 1)`
-
-At level 60 and Loyalty 6:
-
-`60 × 5 = 300 Training Points`
+See [[Hunter Testing Methodology]] for the general testing process.
 
 ---
 
-## ⚡ Focus
+## How Threat Works
 
-Pets use **Focus** for active abilities.
+Enemies maintain a threat table containing units that have generated threat against them.
 
-Observed focus regeneration:
+Normal damage generally produces:
 
-`~25.5 Focus every 5.2 seconds`
+> 1 Damage ≈ 1 Threat
 
-Average:
+Growl adds threat directly to the pet's existing threat total.
 
-`~4.9 Focus per second`
+Having the most threat does not always immediately cause the enemy to switch targets.
 
-Observed tick range:
+To pull aggro from the unit currently being attacked, another unit generally needs approximately:
 
-`~4.8–5.6 seconds`
+> 110% of Current Target Threat while in Melee Range
 
-Focus regenerates in periodic ticks rather than continuously.
+or:
 
----
+> 130% of Current Target Threat while outside Melee Range
 
-## 🔁 Ability Autocast Priority
+This is based on the unit's distance from the enemy, not whether that unit is a melee or ranged class.
 
-When multiple pet abilities are enabled for autocast, the pet prioritizes abilities from **left to right on the pet action bar**.
+### Example
 
-The left-most ability that:
+If the Hunter currently has:
 
-- Is ready
-- Has enough Focus
-- Can currently be used
+> 1,000 Threat
 
-is attempted first.
+and the pet is within melee range, the pet generally needs approximately:
 
-This means action-bar placement can affect how your pet spends Focus.
+> 1,000 × 1.10 = 1,100 Threat
 
----
+to pull the target away.
 
-## ⚔️ Pet Attack Types
-
-Pet attacks behave similarly to player melee attacks.
-
-### White Attacks
-
-Normal pet auto attacks are **white attacks**.
-
-### Yellow Attacks
-
-Pet damaging abilities such as Bite and Claw behave as **yellow attacks**.
+Growl can help push the pet across that threshold.
 
 ---
 
-## 🛡️ Pet Class Behavior
+## Growl and Focus Priority
 
-Pets are treated as the **Warrior class** for applicable buff interactions.
+Growl costs Focus, so leaving it on autocast competes with damaging abilities for the same resource pool.
 
----
+Focus spent on Growl is Focus that cannot immediately be spent on:
 
-## 🐾 Pet Attack Speed
+- Bite
+- Claw
+- family abilities
 
-Pet attack speed determines how frequently normal white attacks occur.
-
-Different pets can have different base attack speeds.
-
-Attack speed affects:
-
-- Auto attack frequency
-- Frenzy uptime
-- Spell pushback
-- On-hit effects
-
-It does not change the Focus cost or cooldown of pet abilities.
-
----
-
-# 🧮 Pet Attack Formulas
-
-## 🐾 Pet Auto Attack
-
-Pet auto attack damage is based on:
-
-- Pet base DPS
-- Pet Attack Power
-- Pet swing speed
-- Happiness
-- Pet family modifier
-- Talents
-- Racial bonuses
-- Gear bonuses
-
-Formula:
-
-`(PetBaseDPS + AP / 14) × HappinessMod × FamilyMod × UnleashedFury × BestialWrath × OrcCommandMod × BeastMasterMod × AQGearMod × PetSwingSpeed`
-
----
-
-## 🦷 Pet Abilities
-
-Pet damaging abilities use:
-
-`RankDmg × HappinessMod × FamilyMod × UnleashedFury × BestialWrath × OrcCommandMod × BeastMasterMod × AQGearMod`
-
-Unlike pet auto attacks, pet abilities do not use:
-
-`PetSwingSpeed`
-
----
-
-## 📊 Pet Damage Modifiers
-
-| Modifier | Effect |
-|---|---|
-| `HappinessMod` | 75%, 100%, or 125% based on happiness |
-| `FamilyMod` | Damage modifier based on pet family |
-| `UnleashedFury` | Increased pet damage from talent |
-| `BestialWrath` | Increased pet damage while active |
-| `OrcCommandMod` | Orc Command racial pet damage bonus |
-| `BeastMasterMod` | Beastmaster set pet damage bonus |
-| `AQGearMod` | AQ set pet damage bonus |
-
----
-
-## 👁️ Pet Range
-
-Pets despawn when they move outside of the Hunter's **view range**.
-
----
-
-## 📋 Quick Reference
-
-| Mechanic | Behavior |
-|---|---|
-| **Happy** | 125% damage |
-| **Content** | 100% damage |
-| **Unhappy** | 75% damage |
-| **Happiness Level Size** | ~350 Happiness |
-| **Loyalty 6 Happiness Decay** | ~0.7 every ~6 sec |
-| **Time per Happiness Level** | ~40 min |
-| **Lower-Level Food** | ~50% Happiness value |
-| **Loyalty Ranks** | 6 total |
-| **Training Points** | Pet Level × (Loyalty - 1) |
-| **Level 60 / Loyalty 6** | 300 Training Points |
-| **Focus Regen** | ~25.5 Focus every ~5.2 sec |
-| **Average Focus Regen** | ~4.9 Focus/sec |
-| **Autocast Priority** | Left-most ready ability has priority |
-| **Pet Auto Attacks** | White attacks |
-| **Pet Abilities** | Yellow attacks |
-| **Pet Class** | Warrior for applicable buff interactions |
-| **Pet Despawn** | Outside Hunter view range |
+This makes Growl useful when the pet needs to hold threat, but generally undesirable when another unit is intentionally tanking.
