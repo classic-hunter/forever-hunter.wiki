@@ -1,4 +1,4 @@
-# 📏 Anatomy of Ranged Checks
+# 📏 Anatomy of Range Checks
 
 Hunter range is not measured only from the distance shown on an ability tooltip.
 
