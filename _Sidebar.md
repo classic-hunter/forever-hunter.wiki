@@ -11,6 +11,7 @@
 - [[Melee Weaving]]
 - [[Ability Mechanics]]
 - [[Hunter Testing Methodology]]
+- [[Anatomy of Range Checks]]
 
 ## Pet Mechanics
 - [[Pet Fundamentals]]
