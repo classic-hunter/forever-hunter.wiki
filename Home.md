@@ -1,8 +1,8 @@
 # 🏹 Forever Hunter Wiki
 
-Welcome to the **Classic Hunter Wiki**.
+Welcome to the **Forever Hunter Wiki**.
 
-This wiki documents Hunter mechanics, formulas, testing, and useful references for **World of Warcraft Classic**.
+This wiki documents Hunter mechanics, formulas, testing, and useful references for **World of Warcraft Forever**.
 
 The focus is on how Hunter mechanics actually work, including details that are not always obvious from tooltips or general class guides.
 
