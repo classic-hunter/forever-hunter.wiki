@@ -1,8 +1,8 @@
-# 📏 Anatomy of Range Checks
+# 📏 Anatomy of Ranged Checks
 
 Hunter range is not measured only from the distance shown on an ability tooltip.
 
-Actual attack boundaries can also depend on **combat reach**, the type of range check being performed, and in some cases movement.
+Actual attack boundaries also depend on **combat reach**, the type of range check being performed, and in some circumstances movement.
 
 For Hunters, this creates the familiar **dead zone** between maximum melee reach and minimum ranged distance.
 
@@ -12,25 +12,24 @@ For Hunters, this creates the familiar **dead zone** between maximum melee reach
 
 ## Summary
 
-For two ordinary stationary players:
+The Hunter dead zone is not one universal center-to-center distance.
 
-| Range | Approximate Center-to-Center Distance |
+Its boundaries depend on the combat reach of both the Hunter and the target.
+
+Two useful practical cases are:
+
+| Situation | Approximate Dead-Zone Width |
 |---|---:|
-| Melee | `0–5 yd` |
-| Dead zone | `5–11 yd` |
-| Ranged | `11–38 yd` |
+| Ordinary non-Tauren player vs. player / very small target | `~6 yd` |
+| Most NPCs and bosses | `~6.67 yd` |
 
-The important boundaries are:
+For PvE positioning and melee weaving, the practical value is generally:
 
-> Melee Range ≈ 5 yd
+> Dead-Zone Travel ≈ 6.67 yd each direction
 
-> Minimum Shooting Distance ≈ 11 yd
+The exact melee and ranged boundaries can move outward or inward depending on the target's combat reach.
 
-> Dead-Zone Width ≈ 6 yd
-
-These distances are measured **center to center**, not from the visible edges of the character models.
-
-Race, form, movement, and the type of ability being checked can change these boundaries.
+The important value for weaving is therefore the **distance between those two boundaries**, not either boundary by itself.
 
 ---
 
@@ -74,7 +73,9 @@ The important part is the **5-yard minimum**.
 
 Simply adding the combat reach of both players does not determine melee range by itself.
 
-Larger combat reach can push the final range beyond this minimum.
+Larger combat reach can push the final melee boundary farther outward.
+
+This is especially relevant against NPCs and bosses, which may have larger combat reach than an ordinary player.
 
 ---
 
@@ -82,7 +83,7 @@ Larger combat reach can push the final range beyond this minimum.
 
 Classic testing shows that the Hunter's ranged tooltip does not represent center-to-center distance directly.
 
-Auto Shot may display an `8 yd` minimum, but testing between ordinary players places the actual center-to-center boundary at approximately:
+Against two ordinary players, Auto Shot's `8 yd` minimum becomes approximately:
 
 > 8 + 1.5 + 1.5 = 11 yd
 
@@ -90,29 +91,13 @@ Likewise, a `35 yd` maximum range becomes approximately:
 
 > 35 + 1.5 + 1.5 = 38 yd
 
-This gives ordinary players an approximate ranged window of:
+This gives the ordinary player-vs-player model an approximate ranged window of:
 
 > 11–38 yd
 
 The `11 yd` minimum comes from Classic testing rather than an explicit Blizzard-published minimum-range formula.
 
----
-
-## Why 8 Yards Becomes ~11
-
-The important distinction is **where the measurement begins and ends**.
-
-The tooltip describes the spell's nominal range.
-
-The tested center-to-center distance also includes the combat reach of both units.
-
-Conceptually:
-
-> Center-to-Center Range ≈ Tooltip Range + Attacker Reach + Target Reach
-
-For ordinary players:
-
-> 8 + 1.5 + 1.5 = 11 yd
+Against targets with different combat reach, these center-to-center boundaries also change.
 
 ---
 
@@ -123,29 +108,71 @@ The dead zone is the distance where the target is:
 - too far away for melee
 - too close for ranged attacks
 
-Its width can be approximated as:
+Its width is:
 
 > Dead-Zone Width = Minimum Shooting Distance - Maximum Melee Reach
 
-For two ordinary stationary players:
+The key point is that **both boundaries can move with combat reach**.
 
-> 11 - 5 = 6 yd
+The dead-zone width should therefore not be inferred from one fixed melee distance and one fixed ranged distance for every target.
+
+---
+
+## Player-Sized Targets
+
+Against two ordinary non-Tauren players, Classic testing gives approximately:
+
+> Maximum Melee Reach ≈ 5 yd
+
+> Minimum Shooting Distance ≈ 11 yd
 
 Therefore:
 
-| Position | Approximate Distance |
+> 11 - 5 = ~6 yd
+
+This is the source of the commonly quoted **6-yard Hunter dead zone**.
+
+It is most representative of ordinary player-to-player interactions and similarly small targets.
+
+---
+
+## Most NPCs and Bosses
+
+Most PvE targets do not reproduce the exact ordinary-player geometry.
+
+Their combat reach changes both the melee and ranged boundaries.
+
+In practical PvE testing, the distance the Hunter must cross between the ranged boundary and melee range is commonly closer to:
+
+> ~6.67 yd
+
+This is the value most relevant to **PvE melee weaving**.
+
+Importantly, this does **not** mean that melee range is always one specific distance or that minimum ranged distance is always one specific distance.
+
+Instead:
+
+> PvE Dead-Zone Travel ≈ 6.67 yd
+
+while the absolute center-to-center positions of the melee and ranged boundaries depend on the target.
+
+---
+
+## Practical Dead-Zone Model
+
+For most Hunter applications:
+
+| Target Type | Practical Dead-Zone Width |
 |---|---:|
-| Melee | Up to `5 yd` |
-| Dead zone | Approximately `5–11 yd` |
-| Ranged | Approximately `11–38 yd` |
+| Ordinary player / small-reach target | `~6 yd` |
+| Most NPCs and bosses | `~6.67 yd` |
+| Large or unusual reach targets | Target-dependent |
 
-This is why the Hunter has to travel roughly:
+For melee weaving, use:
 
-> 11 - 5 = 6 yd
+> Travel Distance ≈ 6.67 yd each direction
 
-from the ranged boundary to enter melee range under the ordinary Classic model.
-
-Different race and form combinations can change the exact distance.
+unless testing shows that the specific target has unusual combat reach.
 
 ---
 
@@ -182,7 +209,7 @@ The important result is that increased reach moves **both boundaries**.
 
 A Tauren may be able to shoot from farther away center-to-center, but melee range also extends farther.
 
-The dead zone therefore does not increase by the same amount as the ranged boundary.
+The dead zone therefore changes much less than either absolute boundary.
 
 ---
 
@@ -208,7 +235,7 @@ They are not Blizzard-published combat reach values.
 
 [Magey's Tauren hitbox, reach, and deadzone research thread](https://github.com/magey/classic-warrior/issues/21) documents the measured boundaries and competing explanations for the behavior.
 
-The discussion is useful because it separates two things that should not be treated as identical:
+The discussion is useful because it separates:
 
 - **observed attack boundaries**
 - the **model used to explain those boundaries**
@@ -243,7 +270,7 @@ Movement can therefore allow an attack to connect from farther away than the sta
 
 The 2014 formula provides useful context for moving ranged checks, but it does not by itself establish exactly how Classic's Hunter **minimum ranged boundary** behaves in every moving situation.
 
-The stationary dead-zone measurements should therefore not simply have movement allowances added to them without testing.
+Stationary dead-zone measurements should therefore not simply have movement allowances added to them without testing.
 
 ---
 
@@ -292,13 +319,12 @@ For Hunter testing, the most useful questions are usually:
 
 1. At what distance does the melee ability become usable?
 2. At what distance does Auto Shot become usable?
-3. Does the boundary change with race or form?
-4. Does movement change the result?
-5. Does another ability use the same range check?
+3. What is the distance **between those two boundaries**?
+4. Does the boundary change with target combat reach?
+5. Does movement change the result?
+6. Does another ability use the same range check?
 
-Ability-range checks provide direct evidence of whether an attack is currently legal.
-
-Exact numerical distance additionally requires valid positional data.
+For melee weaving, question 3 is generally the most important.
 
 ---
 
@@ -327,23 +353,23 @@ Repeated boundary crossings provide stronger evidence than a single measurement.
 
 # 📐 Practical Hunter Model
 
-For an ordinary stationary player-versus-player matchup, a useful working model is:
+For ordinary player-sized targets:
 
-> Melee: 0–5 yd
+> Dead-Zone Width ≈ 6 yd
 
-> Dead Zone: ~5–11 yd
+For most NPCs and bosses:
 
-> Ranged: ~11–38 yd
+> Dead-Zone Width ≈ 6.67 yd
 
-For positioning and melee weaving, the important travel distance is therefore approximately:
+For PvE melee-weaving calculations:
 
-> Minimum Ranged Boundary - Maximum Melee Boundary
+> One-Way Dead-Zone Travel ≈ 6.67 yd
 
-> 11 - 5 = ~6 yd
+> Round-Trip Dead-Zone Travel ≈ 13.34 yd
 
-Race, form, movement, and the target's combat reach can shift these values.
+The absolute melee and ranged boundaries remain target-dependent.
 
-See [[Melee Weaving]] for how this distance affects weave timing.
+See [[Melee Weaving]] for how this travel distance affects weave timing.
 
 ---
 
