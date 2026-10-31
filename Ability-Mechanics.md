@@ -2,7 +2,7 @@
 
 This page documents Hunter ability interactions that are **not obvious from the tooltip**.
 
-Straightforward spell changes such as altered cast times, cooldowns, damage values, ranks, or target caps belong on [[Forever Hunter Changes]] rather than being repeated here.
+Straightforward spell changes such as altered cast times, cooldowns, damage values, ranks, or target caps belong on [[Forever Hunter Patch Notes]] rather than being repeated here.
 
 The focus here is:
 
@@ -334,7 +334,7 @@ However, current Forever behavior has shown cases where a Fire and Frost trap ca
 
 This should be treated as a **current implementation issue**, not as the intended trap-category mechanic.
 
-See [[Forever Hunter Changes]] or the current bug tracker for implementation status.
+See [[Forever Hunter Patch Notes]] or the current bug tracker for implementation status.
 
 ---
 
@@ -406,7 +406,7 @@ See [[Hunter Testing Methodology]] for the full testing framework.
 
 ## Related Pages
 
-- [[Forever Hunter Changes]]
+- [[Forever Hunter Patch Notes]]
 - [[Shot Mechanics]]
 - [[Melee Weaving]]
 - [[Attack Formulas]]
