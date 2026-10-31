@@ -56,11 +56,11 @@ Hunter periodic damage can Crit.
 
 The Crit chance used is the Hunter's:
 
-> **Ranged Crit Chance**
+> **Ranged or Melee Crit Chance**, whichever is higher
 
 rather than spell Crit.
 
-This means increases to ranged Crit can also increase the expected damage of eligible Hunter periodic effects.
+This means increases to ranged or melee Crit can also increase the expected damage of eligible Hunter periodic effects.
 
 A periodic Crit uses the effect's applicable Crit multiplier.
 
@@ -201,7 +201,7 @@ This means Feign Death should not be treated as rotationally free.
 
 Using it can destroy progress already accumulated on both weapon timers.
 
-For a Hunter using slow ranged or melee weapons, this can represent a meaningful damage loss.
+For a Hunter using slow ranged or melee weapons, this can represent a small damage loss.
 
 ---
 
@@ -209,7 +209,7 @@ For a Hunter using slow ranged or melee weapons, this can represent a meaningful
 
 Feign Death can be resisted.
 
-The approximate resist chance increases with the target's level relative to the Hunter.
+The approximate resist chance increases with the target's level relative to the Hunter. This can be reduced by the players hit chance now that hit is universal physical and spell hit.
 
 | Target Level | Approximate Resist Chance |
 |---|---:|
@@ -342,44 +342,11 @@ See [[Forever Hunter Patch Notes]] or the current bug tracker for implementation
 
 Scorpid Sting reduces the target's chance to hit.
 
-Its hit-reduction effect does **not** stack with:
-
-> Insect Swarm
+Its hit-reduction effect does **not** stack with Insect Swarm.
 
 If both effects are present, they should not be modeled as additive hit reduction.
 
 This matters when evaluating raid debuff combinations or tank mitigation.
-
----
-
-# 🔄 Interaction vs. Tooltip Changes
-
-Not every changed Hunter ability belongs on this page.
-
-For example, these are straightforward ability changes:
-
-- changed cast time
-- changed cooldown
-- new rank
-- increased target cap
-- changed mana cost
-- ability learned at a different level
-
-Those belong on:
-
-> [[Forever Hunter Changes]]
-
-This page should instead answer questions like:
-
-- Can the ability Crit when the tooltip does not make that obvious?
-- Does it dynamically update?
-- Can it proc another effect?
-- Does it reset a swing timer?
-- Does it use unusual range logic?
-- Does it behave differently when multiple units are involved?
-- Does server batching affect when it activates?
-
-That keeps the mechanics pages focused on behavior that actually needs explanation.
 
 ---
 
