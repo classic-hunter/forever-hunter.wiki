@@ -209,6 +209,20 @@ Unmarked information comes from current tooltips, client data, or in-game testin
 - Still makes the Hunter untrackable
 - Melee Attack Power by rank: **`50 / 70 / 90 / 110`**
 
+*Sixx's Notes: This is likely to change to reduced amounts due to other reductions.*
+
+---
+
+### Aspect of the Hawk
+
+- Ranged Attack Power by rank changed to: **`15 / 22 / 30 / 38 / 47 / 55`** from ~**20 / 35 / 50 / 75 / 90 / 110**~
+
+---
+
+### True Shot Aura
+
+- Ranged Attack Power by rank changed to: **`15 / 22 / 30 / 40 / 50`** from ~**30 / 40 / 50 / 75 / 100**~
+
 ---
 
 ### Aspect of the Monkey
@@ -234,7 +248,7 @@ Unmarked information comes from current tooltips, client data, or in-game testin
 ### Feign Death
 
 - Still lasts up to **360 sec**
-- If the full duration expires without being cancelled, the Hunter **dies**
+- If the full duration expires without being cancelled, the Hunter **dies** now mentioned in the tooltip. In Classic this already occurred just wasn't explicitly stated.
 
 ---
 
@@ -258,7 +272,6 @@ Unmarked information comes from current tooltips, client data, or in-game testin
 - 🔵 **NEW — Focused Fire** — increases all damage dealt by the Hunter and pet while the pet is active
 - 🔵 **Improved Aspect of the Monkey** grants increased Dodge and gives the pet **half of the Aspect's benefit**
 - Improved Aspect of the Monkey reduced from **5 ranks to 3**
-- 🔵 **Pathfinding** moved from row 3 to row 2
 - **Bestial Swiftness** no longer specifies an outdoor restriction
 - 🔵 **Unleashed Fury** also affects Hawk summons
 - Rank 1 reduced from ~~4%~~ to **3%**
@@ -539,8 +552,8 @@ Unmarked information comes from current tooltips, client data, or in-game testin
 - 🔵 **Human Hunters are now available**
 - **Will to Survive** — **NEW** — removes all Stun effects
 - **Perception** — increases Stealth detection for **20 sec**
-- 🔵 **Ruthless** — replaces ~~Sword Specialization~~ and grants **+2% Crit**
-- **The Human Spirit** — increases Spirit by **5%**
+- 🔵 **Ruthless** — replaces ~~Sword Specialization~~ and grants **+1% Crit**
+- **The Human Spirit** — increases Spirit by **10%**
 - ~~Diplomacy~~ removed
 - ~~Mace Specialization~~ removed
 
@@ -550,7 +563,7 @@ Unmarked information comes from current tooltips, client data, or in-game testin
 
 - **Stoneform** — removes and grants immunity to Bleed, Poison, and Disease effects; ~~+10% Armor~~ → **10% reduced Physical damage taken**
 - 🔵 **Find Treasure** can remain active alongside other tracking effects and can find **additional items in most chests**
-- 🔵 **Earth Fury** — **NEW** — increases **critical strike bonus damage and healing by 2%**
+- 🔵 **Artisan's Precision** — **NEW** — increases **Hit Chance by 1%**
 - **Big Game Hunter** — **NEW** — increases damage dealt to **Beasts by 5%**
 - ~~Gun Specialization~~ removed
 - ~~Frost Resistance~~ removed
@@ -570,17 +583,15 @@ Unmarked information comes from current tooltips, client data, or in-game testin
 
 ## Orc
 
-- **Blood Fury** — ~~increases base melee Attack Power with a healing penalty~~ → increases **Attack Power and Spell Power by 10% for 15 sec** with no healing penalty; **3 min cooldown**
+- **Blood Fury** — ~~increases base melee Attack Power with a healing penalty~~ → increases **Attack Power and Spell Power by 10% for 15 sec** with no healing penalty; **2 min cooldown**
 - 🔵 **Shatter Curse** — **NEW** — removes all **Curses and Banes** and reduces Magical damage taken by **5% for 8 sec**
-- 🔵 **Savage** — replaces ~~Axe Specialization~~ and grants **+1% Crit**
 - **Hardiness** — ~~25% chance to resist Stuns~~ → **20% reduced Stun duration**
-- ~~Command~~ removed
 
 ---
 
 ## Troll
 
-- **Berserking** — ~~10–30% attack and spellcasting speed based on current Health~~ → fixed **10% attack and spellcasting speed for 10 sec**
+- **Berserking** — ~~10–30% attack and spellcasting speed based on current Health~~ → fixed **10% attack and spellcasting speed for 15 sec**
 - **Rapid Regeneration** — **NEW** — restores **50% maximum Health over 6 sec** and is cancelled by movement, actions, or taking damage
 - **Beast Slaying** remains **+5% damage against Beasts**
 - 🔵 **Regeneration** — Health regeneration and in-combat Health regeneration increased from ~~10%~~ to **20%**
@@ -596,7 +607,7 @@ Skyborne are a **new race in WoW Forever** and can be Hunters on either faction.
 ### Shared Racials
 
 - **Walk on Air** — glide downward through the air for **10 sec**; 🔵 **90 sec cooldown**
-- 🔵 **Wind Blessed** — **+3% melee, ranged, and spellcasting Haste**
+- 🔵 **Wind Blessed** — **+2% melee, ranged, and spellcasting Haste**
 - **Elemental Insight** — **+5% damage against Elementals**
 
 ### High Order — Alliance
@@ -686,12 +697,3 @@ Skyborne are a **new race in WoW Forever** and can be Hunters on either faction.
 
 - **Pet spell avoidance is inconsistent**
   - Pets appear to receive approximately **50% spell damage avoidance**, but the effect does not apply consistently to every pet.
-
-- **Aspect of the Hawk Rank 6 tooltip is incorrect**
-  - Currently shows **55 RAP**, breaking the expected rank progression.
-
-- **Hunter's Mark Rank 4 tooltip is incorrect**
-  - Currently shows **71 RAP**, lower than Rank 3.
-
-- **Trueshot Aura final rank tooltip is incorrect**
-  - Final rank currently shows **50 RAP** instead of the expected **100 RAP**.
