@@ -1,4 +1,4 @@
-# 🏹 Classic Hunter Wiki
+# 🏹 Forever Hunter Wiki
 
 Welcome to the **Classic Hunter Wiki**.
 
