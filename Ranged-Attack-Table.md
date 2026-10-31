@@ -78,7 +78,7 @@ A level 60 Hunter with 300 Weapon Skill attacking a level 63 target:
 
 Therefore:
 
-> Miss Chance = 5% + (15 × 0.2%)
+> Miss Chance = 5% + (15 × 0.2)%
 
 > Miss Chance = 8%
 
