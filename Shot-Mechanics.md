@@ -12,7 +12,7 @@ The most important are:
 - movement and minimum ranged distance
 
 For ranged hit, Crit, Weapon Skill, and attack-table behavior, see [[Ranged Attack Table]].  
-For range and combat reach, see [[Anatomy of Ranged Checks]].  
+For range and combat reach, see [[Anatomy of Range Checks]].  
 For damage formulas, see [[Attack Formulas]].
 
 ---
