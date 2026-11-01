@@ -554,7 +554,7 @@ For targets whose combat reach extends melee beyond the `5 yd` melee floor, the 
 
 > ~6.67 yd
 
-See [[Anatomy of Ranged Checks]] for the full range model.
+See [[Anatomy of Range Checks]] for the full range model.
 
 ---
 
@@ -666,7 +666,7 @@ Those historical observations are useful for understanding the system, but Forev
 
 - [Blizzard — WoW Classic Era "Not A Bug" List](https://us.forums.blizzard.com/en/wow/t/wow-classic-era-%E2%80%9Cnot-a-bug%E2%80%9D-list-updated-april-22-2021/175887)
 - [Sixxfury — Classic Hunter: The Retry Timer](https://us.forums.blizzard.com/en/wow/t/classic-hunter-the-retry-timer/542470)
-- [[Anatomy of Ranged Checks]]
+- [[Anatomy of Range Checks]]
 - [[Hunter Testing Methodology]]
 
 ---
@@ -675,7 +675,7 @@ Those historical observations are useful for understanding the system, but Forev
 
 - [[Attack Formulas]]
 - [[Ranged Attack Table]]
-- [[Anatomy of Ranged Checks]]
+- [[Anatomy of Range Checks]]
 - [[Melee Weaving]]
 - [[Ability Mechanics]]
 - [[Hunter Testing Methodology]]
