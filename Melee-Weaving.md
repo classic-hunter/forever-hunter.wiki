@@ -23,7 +23,7 @@ The difficulty comes from **dead-zone travel**, reaction time, Global Cooldowns,
 - Raptor Strike, Mongoose Bite, Strider Kick, and Wing Clip can trigger normal melee on-hit effects
 - Windfury's extra attack occurs immediately on the same server tick
 - White melee swings can also be woven when timing permits
-- Auto Attack / Auto Shot automatic switching should generally be disabled for weaving
+- Auto Attack / Auto Shot automatic switching should be enabled
 - **Current Forever behavior:** a melee swing resets the ranged swing timer
 - Ranged attacks do **not** currently reset the melee swing timer
 
@@ -414,33 +414,6 @@ It can trigger:
 - applicable melee on-hit effects
 
 This makes it mechanically relevant even when its direct damage is negligible.
-
----
-
-# 🔄 Auto Attack and Auto Shot Switching
-
-Classic Hunter behavior can automatically switch between:
-
-- Auto Shot
-- Auto Attack
-
-based on the Hunter's distance from the target.
-
-For melee weaving, this behavior is generally undesirable.
-
-Automatic switching can:
-
-- create additional Auto Shot retry behavior
-- delay ranged reactivation
-- make swing timing less predictable
-
-For controlled weaving:
-
-> Automatic Auto Attack / Auto Shot switching should generally be disabled
-
-The Hunter should explicitly control when ranged and melee attacks begin.
-
-See [[Shot Mechanics]] for Auto Shot retry behavior.
 
 ---
 
